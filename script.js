@@ -136,3 +136,25 @@ goTo(initialIndex, 'instant');
 
 // Первое событие привязки может относиться к позиции до восстановления слайда.
 requestAnimationFrame(() => deck.addEventListener('scrollsnapchange', handleSnapChange));
+
+// Демонстрация пользовательского состояния на слайде :state().
+customElements.define('status-lamp', class extends HTMLElement {
+  #internals = this.attachInternals();
+
+  connectedCallback() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Готовность компонента');
+    this.replaceChildren(button);
+
+    const setReady = ready => {
+      if (ready) this.#internals.states.add('ready');
+      else this.#internals.states.delete('ready');
+      button.textContent = ready ? 'Готово' : 'Ожидание';
+      button.setAttribute('aria-pressed', String(ready));
+    };
+
+    setReady(this.hasAttribute('data-ready'));
+    button.addEventListener('click', () => setReady(!this.#internals.states.has('ready')));
+  }
+});

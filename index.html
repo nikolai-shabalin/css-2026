@@ -10,10 +10,8 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Обложка, шкала времени, разбор кода и сравнение — готовые макеты.
-       Чтобы добавить слайд, скопируйте section внутри main. Обновите id секции, data-title,
-       текст и id заголовка. В aria-labelledby укажите новый id заголовка.
-       Оглавление, номера и навигация подхватят его автоматически. -->
+  <!-- Оглавление и навигация используют section внутри main. Новому слайду
+       нужны уникальные id секции и заголовка, data-title и ссылка aria-labelledby. -->
   <header class="masthead">
     <nav class="tools" aria-label="Управление презентацией">
       <button class="overview-button" type="button" id="open-index" aria-haspopup="dialog">
@@ -150,563 +148,1849 @@
     </section>
 
     <section class="slide slide--ink" id="animation-composition" data-title="animation-composition" aria-labelledby="animation-composition-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Анимация</p>
+        <h2 class="reveal" id="animation-composition-title"><code>animation-composition</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="animation-composition-about" data-title="animation-composition — как работает" aria-labelledby="animation-composition-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>animation-composition</code></p>
-          <h2 id="animation-composition-title">Как сдвинуть плитку и сохранить её наклон?</h2>
-          <p class="body-copy">У плитки уже есть поворот. Значение <code>add</code> добавляет к нему сдвиг из ключевого кадра. При <code>replace</code> анимация заменила бы исходную трансформацию.</p>
+          <h2 id="animation-composition-about-title">У плитки уже есть наклон</h2>
+          <p class="body-copy">Представьте наклонённую плитку, которую нужно сдвинуть. И наклон, и сдвиг заданы через <code>transform</code>. Свойство <code>animation-composition</code> решает, как объединить обычный стиль плитки со значением из анимации.</p>
         </div>
-        <div class="example-board reveal">
+        <figure class="lesson-rule reveal">
           <pre><code>.tile {
-  transform: rotate(-12deg);
+  transform: rotate(-15deg);
   animation: move 1s both;
-  <mark>animation-composition: add;</mark>
+  animation-composition: add;
 }
 
 @keyframes move {
-  to { transform: translateX(2rem); }
+  to { transform: translateX(4rem); }
 }</code></pre>
-        </div>
+          <figcaption>Браузер берёт исходный поворот и применяет к нему сдвиг из ключевого кадра.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="overflow-media" data-title="Медиазапросы overflow-block и overflow-inline" aria-labelledby="overflow-media-title">
-      <div class="slide__canvas example-layout facts-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="animation-composition-demo" data-title="animation-composition — Сдвиг с наклоном и без него" aria-labelledby="animation-composition-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>animation-composition</code></p>
+          <h2 id="animation-composition-demo-title">Сдвиг с наклоном и без него</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>replace</code></figcaption>
+            <div class="lesson-model compose-stage compose-replace" role="img" aria-label="Пунктиром показан исходный размер и положение, заливкой — результат анимации"><i></i><b></b></div>
+            <p>Анимация заменяет поворот сдвигом.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>add</code></figcaption>
+            <div class="lesson-model compose-stage compose-add" role="img" aria-label="Пунктиром показан исходный размер и положение, заливкой — результат анимации"><i></i><b></b></div>
+            <p>Поворот сохраняется. Сдвиг идёт по наклонённой оси.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Пунктир показывает, где плитка была до анимации.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="animation-composition-scale" data-title="animation-composition — Три способа сложить масштаб" aria-labelledby="animation-composition-scale-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>animation-composition</code></p>
+          <h2 id="animation-composition-scale-title">Три способа сложить масштаб</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>replace</code></figcaption>
+            <div class="lesson-model compose-stage compose-replace compose-stage--scale" role="img" aria-label="Пунктиром показан исходный размер и положение, заливкой — результат анимации"><i></i><b></b></div>
+            <p>2× — масштаб из анимации.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>add</code></figcaption>
+            <div class="lesson-model compose-stage compose-add compose-stage--scale" role="img" aria-label="Пунктиром показан исходный размер и положение, заливкой — результат анимации"><i></i><b></b></div>
+            <p>3× — операция умножения 1,5 × 2.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>accumulate</code></figcaption>
+            <div class="lesson-model compose-stage compose-accumulate compose-stage--scale" role="img" aria-label="Пунктиром показан исходный размер и положение, заливкой — результат анимации"><i></i><b></b></div>
+            <p>2,5× — складываются прибавки к 1×.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Исходный масштаб — 1,5×, в ключевом кадре — 2×.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="overflow-media" data-title="Медиазапросы overflow-block и overflow-inline" aria-labelledby="overflow-media-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Медиазапросы · Переполнение</p>
+        <h2 class="reveal lesson-name--stacked" id="overflow-media-title"><code>overflow-block<br>overflow-inline</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="overflow-media-about" data-title="Медиазапросы overflow-block и overflow-inline — как работает" aria-labelledby="overflow-media-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>overflow-block / overflow-inline</code></p>
-          <h2 id="overflow-media-title">Прокрутка или новая страница?</h2>
-          <p class="body-copy">Медиазапрос проверяет, как устройство показывает содержимое за краем области просмотра. Для печати можно начать главу с новой страницы.</p>
+          <h2 id="overflow-media-about-title">Страница больше экрана</h2>
+          <p class="body-copy">Медиазапрос проверяет, как устройство показывает часть страницы за краем области просмотра. В горизонтальном тексте <code>overflow-block</code> проверяет вертикальную ось, а <code>overflow-inline</code> — горизонтальную.</p>
         </div>
-        <dl class="feature-facts stagger">
-          <div><dt><code>(overflow-block: paged)</code></dt><dd>Содержимое делится на страницы. Внутри запроса пригодится <code>break-before: page</code>.</dd></div>
-          <div><dt><code>(overflow-block: scroll)</code></dt><dd>Доступна прокрутка вдоль блочной оси.</dd></div>
-          <div><dt><code>(overflow-inline: scroll)</code></dt><dd>Доступна прокрутка вдоль строки.</dd></div>
-        </dl>
+        <figure class="lesson-rule reveal">
+          <pre><code>@media (overflow-block: paged) {
+  h2 { break-before: page; }
+}</code></pre>
+          <figcaption>Если вывод разбит на страницы, каждая глава может начинаться с нового листа.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="contain-intrinsic-size" data-title="contain-intrinsic-size" aria-labelledby="contain-intrinsic-size-title">
-      <div class="slide__canvas example-layout example-layout--reverse">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>contain-intrinsic-size</code></p>
-          <h2 id="contain-intrinsic-size-title">Как заранее оставить место для карточки?</h2>
-          <p class="body-copy">Пока карточка за пределами экрана, браузер может пропустить её отрисовку. Для раскладки он берёт запасной размер <code>24rem</code>, а после первого показа — запомненный размер карточки.</p>
+    <section class="slide" id="overflow-media-demo" data-title="Медиазапросы overflow-block и overflow-inline — Длинная статья на разных устройствах" aria-labelledby="overflow-media-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>overflow-block</code></p>
+          <h2 id="overflow-media-demo-title">Длинная статья на разных устройствах</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>overflow-block: scroll</code></figcaption>
+            <div class="lesson-model overflow-model"><div class="mock-page"><i></i><i></i><i></i><i></i></div><b>↕</b></div>
+            <p>До нижних абзацев можно прокрутить.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>overflow-block: paged</code></figcaption>
+            <div class="lesson-model overflow-model"><div class="mock-page"><i></i><i></i><i></i></div><div class="mock-page"><i></i><i></i></div></div>
+            <p>Продолжение уходит на следующую страницу.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>overflow-block: none</code></figcaption>
+            <div class="lesson-model overflow-model overflow-model--cut"><div class="mock-page"><i></i><i></i><i></i><i></i></div><b>×</b></div>
+            <p>За краем экрана текст недоступен.</p>
+          </figure>
         </div>
-        <div class="example-board reveal">
+        <p class="lesson-note reveal">Схема поведения области просмотра. У отдельного блока за прокрутку отвечает свойство <code>overflow</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="overflow-media-inline" data-title="Медиазапросы overflow-block и overflow-inline — Что происходит с широкой таблицей" aria-labelledby="overflow-media-inline-title">
+      <div class="slide__canvas lesson-demo lesson-demo--side">
+        <header class="reveal">
+          <p class="eyebrow"><code>overflow-inline</code></p>
+          <h2 id="overflow-media-inline-title">Что происходит с широкой таблицей</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>overflow-inline: scroll</code></figcaption>
+            <div class="lesson-model overflow-model"><div class="overflow-table"><div>А<span>Б</span>В<span>Г</span></div></div><b>↔</b></div>
+            <p>Страница позволяет добраться до правых колонок.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>overflow-inline: none</code></figcaption>
+            <div class="lesson-model overflow-model overflow-model--cut"><div class="overflow-table"><div>А<span>Б</span>В<span>Г</span></div></div><b>×</b></div>
+            <p>Колонки, вышедшие за край, недоступны.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Схема для горизонтального текста.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="contain-intrinsic-size" data-title="contain-intrinsic-size" aria-labelledby="contain-intrinsic-size-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Размеры</p>
+        <h2 class="reveal lesson-name--long" id="contain-intrinsic-size-title"><code>contain-intrinsic-size</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="contain-intrinsic-size-about" data-title="contain-intrinsic-size — как работает" aria-labelledby="contain-intrinsic-size-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>contain-intrinsic-size</code></p>
+          <h2 id="contain-intrinsic-size-about-title">Карточка ещё за экраном</h2>
+          <p class="body-copy">С <code>content-visibility: auto</code> браузер может пропустить отрисовку содержимого вне экрана. <code>contain-intrinsic-size</code> задаёт запасной размер, чтобы у карточки уже было место в раскладке.</p>
+        </div>
+        <figure class="lesson-rule reveal">
           <pre><code>.card {
   content-visibility: auto;
-  <mark>contain-intrinsic-size: auto 24rem;</mark>
+  contain-intrinsic-size: auto 240px;
 }</code></pre>
-        </div>
+          <figcaption>Сначала используется запасной размер. С <code>auto</code> после показа браузер может использовать запомненный размер.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="counter-style" data-title="@counter-style" aria-labelledby="counter-style-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="contain-intrinsic-size-demo" data-title="contain-intrinsic-size — Место под карточку до отрисовки" aria-labelledby="contain-intrinsic-size-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>contain-intrinsic-size</code></p>
+          <h2 id="contain-intrinsic-size-demo-title">Место под карточку до отрисовки</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger reserve-samples">
+          <figure class="lesson-sample">
+            <figcaption><code>none</code></figcaption>
+            <div class="lesson-model reserve-model"><div class="reserve-slot"></div><b>Следующая карточка</b></div>
+            <p>Запаса нет, место под содержимое схлопнулось.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>80px</code></figcaption>
+            <div class="lesson-model reserve-model"><div class="reserve-slot" style="contain-intrinsic-size: 80px"></div><b>Следующая карточка</b></div>
+            <p>Следующий блок начинается ниже.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>auto 80px</code></figcaption>
+            <div class="lesson-model reserve-model">
+              <div class="reserve-slot" style="contain-intrinsic-size: auto 80px"><div class="reserve-content">Содержимое карточки</div></div>
+              <b>Следующая карточка</b>
+              <label><input type="checkbox"> Показать карточку</label>
+            </div>
+            <p>Покажите и снова скройте карточку. Браузер запомнит её размер.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Штриховка показывает запас до отрисовки. Флажок меняет <code>content-visibility</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="counter-style" data-title="@counter-style" aria-labelledby="counter-style-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Правило · Списки</p>
+        <h2 class="reveal" id="counter-style-title"><code>@counter-style</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="counter-style-about" data-title="@counter-style — как работает" aria-labelledby="counter-style-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>@counter-style</code></p>
-          <h2 id="counter-style-title">Свой алфавит для маркеров списка</h2>
-          <p class="body-copy">Правило <code>@counter-style</code> задаёт алфавит из трёх букв. Свойство <code>list-style: track</code> подключает его к списку.</p>
+          <h2 id="counter-style-about-title">У списка может быть свой алфавит</h2>
+          <p class="body-copy">Упорядоченный список считает пункты по порядку. <code>@counter-style</code> задаёт символы, которыми браузер записывает эти номера. Подключите свой набор через <code>list-style-type</code>.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><ol class="letter-list"><li>Раскладка</li><li>Шрифты</li><li>Цвет</li></ol></div>
-          <pre><code><mark>@counter-style track</mark> {
+        <figure class="lesson-rule reveal">
+          <pre><code>@counter-style track {
   system: alphabetic;
-  symbols: "А" "Б" "В";
-  suffix: ". ";
+  symbols: &quot;А&quot; &quot;Б&quot; &quot;В&quot;;
+  suffix: &quot;. &quot;;
 }
-ol { list-style: track; }</code></pre>
+
+ol { list-style-type: track; }</code></pre>
+          <figcaption>Здесь первые три номера выглядят как А, Б и В.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="counter-style-demo" data-title="@counter-style — Один список, три набора маркеров" aria-labelledby="counter-style-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>@counter-style</code></p>
+          <h2 id="counter-style-demo-title">Один список, три набора маркеров</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>decimal</code></figcaption>
+            <div class="lesson-model counter-model"><ol class="counter-demo counter-decimal"><li>Вводная</li><li>Сетки</li><li>Цвет</li><li>Практика</li></ol></div>
+            <p>Обычные числа.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>system: alphabetic</code></figcaption>
+            <div class="lesson-model counter-model"><ol class="counter-demo counter-letters"><li>Вводная</li><li>Сетки</li><li>Цвет</li><li>Практика</li></ol></div>
+            <p>После В набор продолжается с АА.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>system: cyclic</code></figcaption>
+            <div class="lesson-model counter-model"><ol class="counter-demo counter-loop"><li>Вводная</li><li>Сетки</li><li>Цвет</li><li>Практика</li></ol></div>
+            <p>После третьего символа ряд повторяется.</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="hyphenate-character" data-title="hyphenate-character" aria-labelledby="hyphenate-character-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide slide--ink" id="hyphenate-character" data-title="hyphenate-character" aria-labelledby="hyphenate-character-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Типографика</p>
+        <h2 class="reveal lesson-name--long" id="hyphenate-character-title"><code>hyphenate-character</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="hyphenate-character-about" data-title="hyphenate-character — как работает" aria-labelledby="hyphenate-character-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>hyphenate-character</code></p>
-          <h2 id="hyphenate-character-title">Какой знак появится на переносе?</h2>
+          <h2 id="hyphenate-character-about-title">На разрыве слова появляется знак</h2>
+          <p class="body-copy">Когда браузер переносит часть слова, он может поставить в конце строки дефис. <code>hyphenate-character</code> задаёт этот знак. Место разрыва в примере указывает мягкий перенос <code>&amp;shy;</code>.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>hyphenate-character: auto</code></figcaption><p class="hyphen-word">книго&shy;печатание</p></figure>
-          <figure><figcaption><code>hyphenate-character: &quot;·&quot;</code></figcaption><p class="hyphen-word hyphen-dot">книго&shy;печатание</p></figure>
+        <figure class="lesson-rule reveal">
+          <pre><code>p {
+  hyphens: manual;
+  hyphenate-character: &quot;·&quot;;
+}</code></pre>
+          <figcaption>После «микро» в HTML стоит мягкий перенос. В широкой строке знак не виден.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="hyphenate-character-demo" data-title="hyphenate-character — Тот же разрыв, три разных конца строки" aria-labelledby="hyphenate-character-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>hyphenate-character</code></p>
+          <h2 id="hyphenate-character-demo-title">Тот же разрыв, три разных конца строки</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>auto</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word " lang="ru">микро&shy;мир</p></div>
+            <p>Знак выбирает браузер.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>&quot;·&quot;</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word word-dot" lang="ru">микро&shy;мир</p></div>
+            <p>На месте дефиса появляется точка.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>&quot;&quot;</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word word-empty" lang="ru">микро&shy;мир</p></div>
+            <p>Слово разбито, знак скрыт.</p>
+          </figure>
         </div>
-        <p class="body-copy reveal">В обоих образцах мягкий перенос стоит после «книго». Свойство меняет знак, который браузер показывает в конце разорванной строки.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="hyphens" data-title="hyphens" aria-labelledby="hyphens-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>hyphens</code></p>
-          <h2 id="hyphens-title">Где можно разорвать слово?</h2>
-          <p class="body-copy">С <code>manual</code> браузер использует мягкий перенос, вставленный автором. С <code>auto</code> он также может подобрать места переноса по словарю языка, указанного в <code>lang</code>.</p>
-        </div>
-        <div class="example-board reveal">
-          <pre><code>&lt;p lang="ru"&gt;книго&amp;shy;печатание&lt;/p&gt;
-
-p {
-  <mark>hyphens: manual;</mark>
-}</code></pre>
-        </div>
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Типографика</p>
+        <h2 class="reveal" id="hyphens-title"><code>hyphens</code></h2>
       </div>
     </section>
 
-    <section class="slide" id="image-set" data-title="image-set()" aria-labelledby="image-set-title">
-      <div class="slide__canvas example-layout example-layout--reverse">
-        <div class="example-copy reveal">
+    <section class="slide slide--mint" id="hyphens-about" data-title="hyphens — как работает" aria-labelledby="hyphens-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>hyphens</code></p>
+          <h2 id="hyphens-about-title">Длинное слово должно поместиться</h2>
+          <p class="body-copy">Если целое слово не помещается в строке, браузер может перенести его часть. <code>hyphens</code> управляет такими разрывами. Мягкий перенос <code>&amp;shy;</code> даёт браузеру одну подсказку, где разделить слово.</p>
+        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>&lt;p lang=&quot;en&quot;&gt;hy&amp;shy;phenation&lt;/p&gt;
+
+p { hyphens: manual; }</code></pre>
+          <figcaption>Для автоматического переноса браузеру нужен язык текста и словарь этого языка.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="hyphens-demo" data-title="hyphens — Разрешаем и запрещаем разрыв слова" aria-labelledby="hyphens-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>hyphens</code></p>
+          <h2 id="hyphens-demo-title">Разрешаем и запрещаем разрыв слова</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger word-wrap-samples">
+          <figure class="lesson-sample">
+            <figcaption><code>none</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word word-no-break" lang="en">hy&shy;phenation</p></div>
+            <p>Мягкий перенос игнорируется.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>manual</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word word-manual" lang="en">hy&shy;phenation</p></div>
+            <p>Разрыв разрешён после «hy».</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>auto</code></figcaption>
+            <div class="lesson-model word-model"><p class="lesson-word word-auto" lang="en">hyphenation</p></div>
+            <p>Браузер ищет место разрыва по словарю.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Во всех рамках одинаковая ширина. Результат <code>auto</code> зависит от словаря браузера.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="image-set" data-title="image-set()" aria-labelledby="image-set-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функция · Изображения</p>
+        <h2 class="reveal" id="image-set-title"><code>image-set()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="image-set-about" data-title="image-set() — как работает" aria-labelledby="image-set-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>image-set()</code></p>
-          <h2 id="image-set-title">Один фон для двух плотностей экрана</h2>
-          <p class="body-copy">Обе версии показывают одну обложку. Пометки <code>1x</code> и <code>2x</code> описывают плотность изображений, чтобы браузер мог выбрать подходящий файл.</p>
+          <h2 id="image-set-about-title">У одной обложки есть две версии</h2>
+          <p class="body-copy">Один и тот же фон можно подготовить в двух разрешениях. В <code>image-set()</code> метки <code>1x</code> и <code>2x</code> сообщают браузеру плотность вариантов. Он сам выбирает файл для показа.</p>
         </div>
-        <div class="example-board reveal">
-          <pre><code>.cover-art {
-  background-image: <mark>image-set(</mark>
-    url("cover.png") 1x,
-    url("cover@2x.png") 2x
+        <figure class="lesson-rule reveal">
+          <pre><code>.cover {
+  background-image: image-set(
+    url(&quot;cover.png&quot;) 1x,
+    url(&quot;cover@2x.png&quot;) 2x
   );
+  background-size: cover;
 }</code></pre>
+          <figcaption>При одинаковом видимом размере версия 2× содержит вдвое больше пикселей по каждой оси.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="image-set-demo" data-title="image-set() — Больше пикселей, тот же размер на странице" aria-labelledby="image-set-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>image-set()</code></p>
+          <h2 id="image-set-demo-title">Больше пикселей, тот же размер на странице</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>1x · 144 × 90</code></figcaption>
+            <img class="image-density" src="assets/cover.png" width="144" height="90" alt="Мелкая геометрическая сетка с кругом, исходник 1×">
+            <p>Мелкие деления теряют чёткость при увеличении.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>2x · 288 × 180</code></figcaption>
+            <img class="image-density" src="assets/cover@2x.png" width="288" height="180" alt="Та же геометрическая сетка с кругом, исходник 2×">
+            <p>Более плотный исходник сохраняет больше деталей.</p>
+          </figure>
         </div>
+        <p class="lesson-note reveal">Оба файла увеличены для сравнения. Полоса внизу — фон, который браузер выбрал через <code>image-set()</code>.<span class="density-live" aria-hidden="true"></span></p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="update" data-title="Медиазапрос update" aria-labelledby="update-title">
-      <div class="slide__canvas example-layout facts-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>@media (update)</code></p>
-          <h2 id="update-title">Как часто экран обновляет картинку?</h2>
-          <p class="body-copy">На экране с медленным обновлением затухание может выглядеть как мигание. Переход можно включить только при <code>@media (update: fast)</code>.</p>
-        </div>
-        <dl class="feature-facts stagger">
-          <div><dt><code>none</code></dt><dd>После вывода изображение уже не меняется, как на бумаге.</dd></div>
-          <div><dt><code>slow</code></dt><dd>Экран обновляется медленно, как у многих электронных книг.</dd></div>
-          <div><dt><code>fast</code></dt><dd>Экран подходит для плавных переходов и анимации.</dd></div>
-        </dl>
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Медиазапрос · Устройство вывода</p>
+        <h2 class="reveal" id="update-title"><code>update</code></h2>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="subgrid" data-title="subgrid · общая сетка" aria-labelledby="subgrid-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>subgrid</code></p>
-          <h2 id="subgrid-title">Одна сетка<br> на два уровня</h2>
-          <p class="body-copy">С <code>subgrid</code> вложенный блок берёт размеры колонок у родителя. Подписи и значения соседних строк попадают на одни направляющие.</p>
+    <section class="slide slide--mint" id="update-about" data-title="Медиазапрос update — как работает" aria-labelledby="update-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>update</code></p>
+          <h2 id="update-about-title">Экран обновляет картинку с разной скоростью</h2>
+          <p class="body-copy">После первого показа экран может изменить изображение. Медиазапрос <code>update</code> проверяет, насколько быстро устройство это делает. На бумаге картинка после печати уже не меняется.</p>
         </div>
-        <div class="example-board reveal">
-          <figure class="grid-demo">
-            <figcaption class="sample-label">Колонки родителя</figcaption>
-            <div class="grid-parent">
-              <span>A</span><span>B</span><span>C</span>
-              <div class="grid-row"><b>Зал</b><span>Начало</span><span>Тема</span></div>
-              <div class="grid-row"><b>01</b><span>10:30</span><span>Сетки</span></div>
-            </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>@media (update: fast) {
+  .tile { transition: opacity .2s; }
+}</code></pre>
+          <figcaption>Плавный переход включится там, где устройство сообщает о быстром обновлении.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="update-demo" data-title="Медиазапрос update — Как устройство покажет затухание" aria-labelledby="update-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>@media (update)</code></p>
+          <h2 id="update-demo-title">Как устройство покажет затухание</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>none</code></figcaption>
+            <div class="lesson-model update-frames"><i style="opacity: 1"></i></div>
+            <p>Бумага хранит одну версию.</p>
           </figure>
-          <pre><code><em>.grid-row</em> {
+          <figure class="lesson-sample">
+            <figcaption><code>slow</code></figcaption>
+            <div class="lesson-model update-frames"><i style="opacity: 1"></i><i style="opacity: 0.53"></i><i style="opacity: 0.14"></i></div>
+            <p>На схеме видны отдельные скачки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>fast</code></figcaption>
+            <div class="lesson-model update-frames"><i style="opacity: 1"></i><i style="opacity: 0.86"></i><i style="opacity: 0.72"></i><i style="opacity: 0.58"></i><i style="opacity: 0.44"></i><i style="opacity: 0.3"></i><i style="opacity: 0.16"></i></div>
+            <p>Частая смена кадров воспринимается плавно.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Схема иллюстрирует разницу. CSS не задаёт частоту обновления устройства.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="subgrid" data-title="subgrid · общая сетка" aria-labelledby="subgrid-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Значение · CSS Grid</p>
+        <h2 class="reveal" id="subgrid-title"><code>subgrid</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="subgrid-about" data-title="subgrid · общая сетка — как работает" aria-labelledby="subgrid-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>subgrid</code></p>
+          <h2 id="subgrid-about-title">Вложенные строки видят общие колонки</h2>
+          <p class="body-copy">В сетке CSS колонки — это дорожки, по которым выравниваются элементы. У вложенного блока обычно свои дорожки. <code>subgrid</code> позволяет использовать дорожки родительской сетки на выбранной оси.</p>
+        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>.row {
   display: grid;
   grid-column: 1 / -1;
-  <mark>grid-template-columns: subgrid;</mark>
+  grid-template-columns: subgrid;
 }</code></pre>
-        </div>
+          <figcaption>Строка занимает все колонки родителя и получает три общие направляющие.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="lh" data-title="Единица lh" aria-labelledby="lh-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="subgrid-demo" data-title="subgrid · общая сетка — Почему подписи попадают в свои колонки" aria-labelledby="subgrid-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>subgrid</code></p>
+          <h2 id="subgrid-demo-title">Почему подписи попадают в свои колонки</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>grid-template-columns: auto auto auto</code></figcaption>
+            <div class="lesson-model schedule-model"><div class="schedule schedule-local">
+              <div class="schedule-row"><b>Зал</b><span>Старт</span><span>Тема</span></div>
+              <div class="schedule-row"><b>01</b><span>10:30</span><span>Сетки</span></div>
+              <div class="schedule-row"><b>02</b><span>11:00</span><span>Шрифты</span></div>
+            </div></div>
+            <p>Каждая строка подбирает ширины по своему тексту.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>grid-template-columns: subgrid</code></figcaption>
+            <div class="lesson-model schedule-model"><div class="schedule schedule-shared">
+              <div class="schedule-row"><b>Зал</b><span>Старт</span><span>Тема</span></div>
+              <div class="schedule-row"><b>01</b><span>10:30</span><span>Сетки</span></div>
+              <div class="schedule-row"><b>02</b><span>11:00</span><span>Шрифты</span></div>
+            </div></div>
+            <p>Колонки всех строк начинаются на одних линиях.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Для общих горизонтальных дорожек используйте <code>grid-template-rows: subgrid</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="lh" data-title="Единица lh" aria-labelledby="lh-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Единица · Высота строки</p>
+        <h2 class="reveal" id="lh-title"><code>lh</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="lh-about" data-title="Единица lh — как работает" aria-labelledby="lh-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>lh</code></p>
-          <h2 id="lh-title">Три строки задают высоту блока</h2>
-          <p class="body-copy">Одна <code>lh</code> равна вычисленной высоте строки самого элемента. При <code>line-height: 1.5</code> блок высотой <code>3lh</code> занимает ровно три таких интервала.</p>
+          <h2 id="lh-about-title">Одна строка становится меркой</h2>
+          <p class="body-copy"><code>line-height</code> задаёт вертикальный интервал строки. <code>1lh</code> равна высоте строки самого элемента. Если поменять <code>line-height</code>, размер в <code>lh</code> изменится вместе с ней.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><div class="line-measure">Открытие<br>Доклад<br>Вопросы</div></div>
+        <figure class="lesson-rule reveal">
           <pre><code>.note {
+  font-size: 20px;
   line-height: 1.5;
-  <mark>block-size: 3lh;</mark>
+  block-size: 3lh;
 }</code></pre>
-        </div>
+          <figcaption>Одна строка занимает 30 px. Блок рассчитан на три таких интервала — 90 px.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="rlh" data-title="Единица rlh" aria-labelledby="rlh-title">
-      <div class="slide__canvas comparison-layout comparison-layout--side">
-        <div class="reveal">
+    <section class="slide" id="lh-demo" data-title="Единица lh — Одинаковые 3lh при разной высоте строки" aria-labelledby="lh-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>lh</code></p>
+          <h2 id="lh-demo-title">Одинаковые 3lh при разной высоте строки</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>line-height: 1</code></figcaption>
+            <div class="lesson-model line-model"><div class="line-measure line-measure--tight">Открытие<br>Доклад<br>Вопросы</div></div>
+            <p>Три компактные строки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>line-height: 1.75</code></figcaption>
+            <div class="lesson-model line-model"><div class="line-measure line-measure--airy">Открытие<br>Доклад<br>Вопросы</div></div>
+            <p>Строки разошлись, и весь блок вырос.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Цветная полоса по высоте каждой строки показывает одну <code>lh</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="rlh" data-title="Единица rlh" aria-labelledby="rlh-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Единица · Корневая высота строки</p>
+        <h2 class="reveal" id="rlh-title"><code>rlh</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="rlh-about" data-title="Единица rlh — как работает" aria-labelledby="rlh-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>rlh</code></p>
-          <h2 id="rlh-title">Поля равны при разном кегле</h2>
+          <h2 id="rlh-about-title">Один отступ для текста разного размера</h2>
+          <p class="body-copy"><code>1rlh</code> равна высоте строки корневого элемента <code>html</code>. Даже если у двух блоков разный шрифт и разная высота строки, отступ в <code>rlh</code> у них одинаковый.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>font-size: 1em</code></figcaption><p class="root-space">Подпись</p></figure>
-          <figure><figcaption><code>font-size: 1.5em</code></figcaption><p class="root-space root-space-large">Подпись</p></figure>
-        </div>
-        <p class="body-copy reveal">Обе подписи получают <code>padding-block-start: 1rlh</code>. Высоту строки для этого отступа задаёт корневой элемент, поэтому при разном кегле поле под линией одинаково.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>html { line-height: 24px; }
+.label { padding-block-start: 1rlh; }</code></pre>
+          <figcaption>При такой высоте строки у <code>html</code> обе подписи получат по 24 px отступа.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="clip-path-boxes" data-title="clip-path · fill-box, stroke-box, view-box" aria-labelledby="clip-path-boxes-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="rlh-demo" data-title="Единица rlh — Откуда берётся высота отступа" aria-labelledby="rlh-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>rlh</code></p>
+          <h2 id="rlh-demo-title">Откуда берётся высота отступа</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>padding-block-start: 1lh</code></figcaption>
+            <div class="lesson-model root-model"><div class="root-demo root-demo-local"><p>Мелкая</p><p>Крупная</p></div></div>
+            <p>У каждой подписи своя мерка.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>padding-block-start: 1rlh</code></figcaption>
+            <div class="lesson-model root-model"><div class="root-demo root-demo-shared"><p>Мелкая</p><p>Крупная</p></div></div>
+            <p>Обе подписи отмеряют отступ от общего корня.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Заливкой показан верхний отступ.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="clip-path-boxes" data-title="clip-path · fill-box, stroke-box, view-box" aria-labelledby="clip-path-boxes-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Обрезка SVG</p>
+        <h2 class="reveal" id="clip-path-boxes-title"><code>clip-path</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="clip-path-boxes-about" data-title="clip-path · fill-box, stroke-box, view-box — как работает" aria-labelledby="clip-path-boxes-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>clip-path</code></p>
-          <h2 id="clip-path-boxes-title">От какой рамки считать обрезку?</h2>
-          <p class="body-copy">В SVG <code>fill-box</code> охватывает саму фигуру, <code>stroke-box</code> включает обводку, а <code>view-box</code> задаёт рамку области SVG. Один круг обрезает фигуру по-разному.</p>
+          <h2 id="clip-path-boxes-about-title">Круг отмеряется от выбранной рамки</h2>
+          <p class="body-copy"><code>clip-path</code> оставляет видимой часть рисунка внутри заданной формы. Когда размер этой формы задан в процентах, название рамки уточняет, откуда их считать. В SVG рисунок, его обводка и область просмотра дают разные рамки.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><div class="svg-samples"><figure><svg viewBox="0 0 100 75" aria-hidden="true"><rect x="15" y="18" width="48" height="38" fill="#a9d86b" stroke="#263d2b" stroke-width="12" style="clip-path: circle(40%) fill-box"/></svg><figcaption>fill-box</figcaption></figure><figure><svg viewBox="0 0 100 75" aria-hidden="true"><rect x="15" y="18" width="48" height="38" fill="#a9d86b" stroke="#263d2b" stroke-width="12" style="clip-path: circle(40%) stroke-box"/></svg><figcaption>stroke-box</figcaption></figure><figure><svg viewBox="0 0 100 75" aria-hidden="true"><rect x="15" y="18" width="48" height="38" fill="#a9d86b" stroke="#263d2b" stroke-width="12" style="clip-path: circle(40%) view-box"/></svg><figcaption>view-box</figcaption></figure></div></div>
+        <figure class="lesson-rule reveal">
           <pre><code>rect {
-  <mark>clip-path: circle(40%) stroke-box;</mark>
+  clip-path: circle(40%) stroke-box;
 }</code></pre>
-        </div>
+          <figcaption>Круг рассчитывается по рамке фигуры вместе с обводкой.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="user-validity" data-title=":user-valid и :user-invalid" aria-labelledby="user-validity-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="clip-path-boxes-demo" data-title="clip-path · fill-box, stroke-box, view-box — Меняем рамку и оставляем один круг" aria-labelledby="clip-path-boxes-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>clip-path</code></p>
+          <h2 id="clip-path-boxes-demo-title">Меняем рамку и оставляем один круг</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>fill-box</code></figcaption>
+            <svg class="lesson-svg" viewBox="0 0 140 90" role="img" aria-label="Обрезанная фигура и пунктирная рамка fill-box">
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ghost"/>
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ink" style="clip-path: circle(40%) fill-box"/>
+              <rect x="15" y="20" width="72" height="48" class="svg-guide"/>
+            </svg>
+            <p>Пунктир проходит по краям заливки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>stroke-box</code></figcaption>
+            <svg class="lesson-svg" viewBox="0 0 140 90" role="img" aria-label="Обрезанная фигура и пунктирная рамка stroke-box">
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ghost"/>
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ink" style="clip-path: circle(40%) stroke-box"/>
+              <rect x="8" y="13" width="86" height="62" class="svg-guide"/>
+            </svg>
+            <p>Пунктир охватывает заливку и обводку.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>view-box</code></figcaption>
+            <svg class="lesson-svg" viewBox="0 0 140 90" role="img" aria-label="Обрезанная фигура и пунктирная рамка view-box">
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ghost"/>
+              <rect x="15" y="20" width="72" height="48" stroke-width="14" class="svg-ink" style="clip-path: circle(40%) view-box"/>
+              <rect x="1" y="1" width="138" height="88" class="svg-guide"/>
+            </svg>
+            <p>Рамка охватывает всю область SVG.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Пунктир показывает, по какой рамке браузер построил круг.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="user-validity" data-title=":user-valid и :user-invalid" aria-labelledby="user-validity-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Псевдоклассы · Формы</p>
+        <h2 class="reveal lesson-name--stacked" id="user-validity-title"><code>:user-valid<br>:user-invalid</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="user-validity-about" data-title=":user-valid и :user-invalid — как работает" aria-labelledby="user-validity-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>:user-valid / :user-invalid</code></p>
-          <h2 id="user-validity-title">Когда подсветить ошибку в адресе?</h2>
-          <p class="body-copy">Введите адрес и покиньте поле. После ввода браузер отмечает корректное значение через <code>:user-valid</code>, а ошибку формата — через <code>:user-invalid</code>.</p>
+          <h2 id="user-validity-about-title">Ошибка появляется после действия</h2>
+          <p class="body-copy">Браузер умеет проверять правила поля, например формат email. Псевдоклассы <code>:user-valid</code> и <code>:user-invalid</code> позволяют оформить результат проверки после взаимодействия с полем, например после редактирования и ухода из него.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><label class="email-label">Электронная почта<input class="email-input" type="email" required placeholder="name@example.org"><span class="email-feedback email-ok">Формат верный</span><span class="email-feedback email-error">Проверьте адрес</span></label></div>
-          <pre><code>input<mark>:user-valid</mark>   { border-color: green; }
-input<mark>:user-invalid</mark> { border-color: maroon; }</code></pre>
+        <figure class="lesson-rule reveal">
+          <pre><code>input:user-valid { border-color: green; }
+input:user-invalid { border-color: maroon; }</code></pre>
+          <figcaption>До ввода обязательное поле может быть пустым и выглядеть нейтрально.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="user-validity-demo" data-title=":user-valid и :user-invalid — Проверьте поле в двух состояниях" aria-labelledby="user-validity-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>:user-valid / :user-invalid</code></p>
+          <h2 id="user-validity-demo-title">Проверьте поле в двух состояниях</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>:user-invalid</code></figcaption>
+            <div class="lesson-model email-model"><label class="email-label">Адрес почты
+              <input class="email-input" type="email" required placeholder="имя">
+              <span class="email-feedback email-ok">Формат верный</span>
+              <span class="email-feedback email-error">Проверьте адрес</span>
+            </label></div>
+            <p>Введите «имя», затем нажмите Tab.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>:user-valid</code></figcaption>
+            <div class="lesson-model email-model"><label class="email-label">Адрес почты
+              <input class="email-input" type="email" required placeholder="name@example.org">
+              <span class="email-feedback email-ok">Формат верный</span>
+              <span class="email-feedback email-error">Проверьте адрес</span>
+            </label></div>
+            <p>Введите name@example.org и нажмите Tab.</p>
+          </figure>
         </div>
+        <p class="lesson-note reveal">Пустые поля сначала имеют обычную рамку. Можно проверить оба состояния в любом из полей.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="has" data-title=":has() · состояние родителя" aria-labelledby="has-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Псевдокласс · Связь между элементами</p>
+        <h2 class="reveal" id="has-title"><code>:has()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="has-about" data-title=":has() · состояние родителя — как работает" aria-labelledby="has-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>:has()</code></p>
-          <h2 id="has-title">Как выделить<br> всю строку?</h2>
-          <p class="body-copy">Отметьте тему в программе. Селектор <code>:has(input:checked)</code> найдёт строку с выбранным флажком и применит к ней фон.</p>
+          <h2 id="has-about-title">Внутри строки отметили флажок</h2>
+          <p class="body-copy"><code>:has()</code> выбирает элемент, если от этого элемента находится указанный селектор. Например, строка может подсветить себя, когда внутри неё отмечен флажок.</p>
         </div>
-        <div class="example-board reveal">
-          <fieldset class="session-demo">
-            <legend class="sample-label">Моя программа</legend>
-            <label class="session"><input type="checkbox" checked>Сетки и раскладка</label>
-            <label class="session"><input type="checkbox">Цвет и типографика</label>
-          </fieldset>
-          <pre><code><em>.session</em><mark>:has(input:checked)</mark> {
-  background: var(--lime);
+        <figure class="lesson-rule reveal">
+          <pre><code>.session:has(input:checked) {
+  background: #c5f875;
 }</code></pre>
-        </div>
+          <figcaption>Сначала CSS находит строку <code>.session</code>, затем ищет в ней отмеченный <code>input</code>.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="nesting" data-title="CSS Nesting" aria-labelledby="nesting-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide" id="has-demo" data-title=":has() · состояние родителя — Подсветите строку и подсказку" aria-labelledby="has-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>:has()</code></p>
+          <h2 id="has-demo-title">Подсветите строку и подсказку</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>:has(input:checked)</code></figcaption>
+            <fieldset class="session-demo lesson-form">
+              <legend>Моя программа</legend>
+              <label class="session"><input type="checkbox" checked> Сетки</label>
+              <label class="session"><input type="checkbox"> Типографика</label>
+            </fieldset>
+            <p>Отметьте тему. Меняется фон всей строки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>:has(+ input:focus)</code></figcaption>
+            <div class="lesson-model lesson-neighbor">
+              <label for="has-neighbor">Тема письма</label>
+              <input id="has-neighbor" type="text" placeholder="Например, доклад">
+            </div>
+            <p>Поставьте курсор в поле. Подсветится предшествующая подпись.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Без <code>+</code> CSS ищет внутри элемента. С <code>+</code> проверяет следующего соседа.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="nesting" data-title="CSS Nesting" aria-labelledby="nesting-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Синтаксис · Вложенные правила</p>
+        <h2 class="reveal" id="nesting-title"><code>CSS Nesting</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="nesting-about" data-title="CSS Nesting — как работает" aria-labelledby="nesting-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>CSS Nesting</code></p>
-          <h2 id="nesting-title">Состояние ссылки внутри её правила</h2>
+          <h2 id="nesting-about-title">Правила для одной кнопки собраны вместе</h2>
+          <p class="body-copy">Внутри CSS-правила можно записать связанное с ним правило. Символ <code>&amp;</code> обозначает текущий родительский селектор. Поэтому <code>&amp;:focus</code> внутри <code>.button</code> применяется к самой кнопке в фокусе.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>Вложенное правило</code></figcaption><pre><code>.link {
-  color: inherit;
-  <mark>&amp;:hover</mark> {
-    color: forestgreen;
-  }
-}</code></pre></figure>
-          <figure><figcaption><code>Эквивалентная запись</code></figcaption><pre><code>.link { color: inherit; }
-
-<mark>.link:hover</mark> {
-  color: forestgreen;
-}</code></pre></figure>
-        </div>
-        <p class="body-copy reveal">Вложенный селектор <code>&amp;:hover</code> применяет стиль при наведении. Символ <code>&amp;</code> здесь подставляет родительский селектор <code>.link</code>.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>.button {
+  &amp;:hover { background: #c5f875; }
+  &amp;:focus { outline: 3px solid green; }
+}</code></pre>
+          <figcaption>Оба вложенных правила относятся к той же кнопке.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="cap" data-title="Единица cap" aria-labelledby="cap-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>cap</code></p>
-          <h2 id="cap-title">Значок вровень с буквой</h2>
-          <p class="body-copy">Единица <code>cap</code> соответствует высоте прописных букв текущего шрифта. У квадрата сторона <code>1cap</code>, а нижний край стоит на базовой линии текста.</p>
+    <section class="slide" id="nesting-demo" data-title="CSS Nesting — Родитель в фокусе или элемент внутри" aria-labelledby="nesting-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>CSS Nesting</code></p>
+          <h2 id="nesting-demo-title">Родитель в фокусе или элемент внутри</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>&amp;:focus</code></figcaption>
+            <div class="lesson-model nest-model"><button type="button" class="nest-demo-button">Открыть программу</button></div>
+            <p>Нажмите кнопку. Рамка появится на самой кнопке.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>&amp; .badge</code></figcaption>
+            <div class="lesson-model nest-model"><div class="nest-demo-ticket">Программа <strong class="badge">НОВОЕ</strong></div></div>
+            <p>Правило оформляет вложенную метку.</p>
+          </figure>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><p class="cap-sample"><i aria-hidden="true"></i> H</p></div>
+        <p class="lesson-note reveal">Получаются обычные селекторы <code>.button:focus</code> и <code>.ticket .badge</code>.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="cap" data-title="Единица cap" aria-labelledby="cap-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Единица · Размер буквы</p>
+        <h2 class="reveal" id="cap-title"><code>cap</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="cap-about" data-title="Единица cap — как работает" aria-labelledby="cap-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>cap</code></p>
+          <h2 id="cap-about-title">Квадрат равен высоте заглавной буквы</h2>
+          <p class="body-copy"><code>1cap</code> соответствует высоте прописных букв шрифта. Это удобно, когда иконку нужно поставить рядом с заглавной буквой и сохранить пропорцию при смене размера текста.</p>
+        </div>
+        <figure class="lesson-rule reveal">
           <pre><code>.icon {
   display: inline-block;
-  <mark>inline-size: 1cap;</mark>
-  <mark>block-size: 1cap;</mark>
+  inline-size: 1cap;
+  block-size: 1cap;
 }</code></pre>
+          <figcaption>Сравните квадрат с буквой H на общей базовой линии.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="cap-demo" data-title="Единица cap — Меряем квадрат по шрифту и по букве" aria-labelledby="cap-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>cap</code></p>
+          <h2 id="cap-demo-title">Меряем квадрат по шрифту и по букве</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>1em</code></figcaption>
+            <div class="lesson-model cap-model" role="img" aria-label="Квадраты рядом с двумя буквами H разного размера"><div class="letter-measure letter-em"><span><i></i> H</span><span><i></i> H</span></div></div>
+            <p>Квадрат имеет размер шрифта и выше буквы.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>1cap</code></figcaption>
+            <div class="lesson-model cap-model" role="img" aria-label="Квадраты рядом с двумя буквами H разного размера"><div class="letter-measure letter-cap"><span><i></i> H</span><span><i></i> H</span></div></div>
+            <p>Квадрат вровень с буквой в обоих размерах.</p>
+          </figure>
         </div>
+        <p class="lesson-note reveal">Яркие квадраты стоят на той же базовой линии, что и H.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="counter-set" data-title="counter-set" aria-labelledby="counter-set-title">
-      <div class="slide__canvas example-layout example-layout--reverse">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Счётчики</p>
+        <h2 class="reveal" id="counter-set-title"><code>counter-set</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="counter-set-about" data-title="counter-set — как работает" aria-labelledby="counter-set-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>counter-set</code></p>
-          <h2 id="counter-set-title">Как продолжить нумерацию с восьми?</h2>
-          <p class="body-copy">Счётчик увеличивается на единицу в каждой строке. На строке «Практика» свойство <code>counter-set</code> присваивает ему 8. Следующая строка получает 9.</p>
+          <h2 id="counter-set-about-title">Нумерацию можно продолжить с восьми</h2>
+          <p class="body-copy">CSS-счётчик хранит число. <code>counter-increment</code> увеличивает его на каждом пункте, а <code>counter-set</code> присваивает ему число в выбранном месте. Следующий пункт продолжает счёт от нового значения.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><ol class="number-list"><li>Введение</li><li class="resume">Практика</li><li>Разбор</li></ol></div>
+        <figure class="lesson-rule reveal">
           <pre><code>ol { counter-reset: step; }
 li { counter-increment: step; }
-.resume { <mark>counter-set: step 8;</mark> }
-li::before { content: counter(step); }</code></pre>
+li::before { content: counter(step); }
+.resume { counter-set: step 8; }</code></pre>
+          <figcaption>Пункт с классом <code>resume</code> получает номер 8, даже если исходный счёт шёл от единицы.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="counter-set-demo" data-title="counter-set — Одна подстановка меняет следующие номера" aria-labelledby="counter-set-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>counter-set</code></p>
+          <h2 id="counter-set-demo-title">Одна подстановка меняет следующие номера</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>Без counter-set</code></figcaption>
+            <div class="lesson-model counter-model"><ol class="number-list"><li>Вводная</li><li class="resume">Практика</li><li>Разбор</li></ol></div>
+            <p>Список идёт от 1 до 3.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>counter-set: step 8</code></figcaption>
+            <div class="lesson-model counter-model"><ol class="number-list counter-resume"><li>Вводная</li><li class="resume">Практика</li><li>Разбор</li></ol></div>
+            <p>Пункт «Практика» получает 8, «Разбор» — 9.</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="slide" id="linear" data-title="Функция плавности linear()" aria-labelledby="linear-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide slide--ink" id="linear" data-title="Функция плавности linear()" aria-labelledby="linear-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функция · Темп анимации</p>
+        <h2 class="reveal" id="linear-title"><code>linear()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="linear-about" data-title="Функция плавности linear() — как работает" aria-labelledby="linear-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>linear()</code></p>
-          <h2 id="linear-title">Движение по ломаной</h2>
-          <p class="body-copy">На 35% времени движение доходит до 85% пути, к 60% отступает до 75%, затем завершается. Между точками скорость постоянна.</p>
+          <h2 id="linear-about-title">Время и пройденный путь — разные вещи</h2>
+          <p class="body-copy"><code>linear()</code> связывает точки времени с долями пройденного пути. Например, <code>.85 35%</code> означает: на 35% времени элемент уже прошёл 85% пути. Между заданными точками скорость постоянна.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><figure class="easing-plot"><svg viewBox="0 0 200 90" preserveAspectRatio="none" role="img" aria-label="Кривая прогресса сначала резко поднимается, слегка опускается и снова растёт"><path d="M0 89H200 M1 0V90" fill="none" stroke="#a3b49b"/><polyline points="1,89 70,14 120,23 199,1" fill="none" stroke="#417346" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><figcaption>Время анимации →</figcaption></figure></div>
+        <figure class="lesson-rule reveal">
           <pre><code>animation-timing-function:
-  <mark>linear(0, .85 35%, .75 60%, 1);</mark></code></pre>
+  linear(0, .85 35%, .75 60%, 1);</code></pre>
+          <figcaption>К 60% времени положение откатывается с 85% пути до 75%.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="linear-demo" data-title="Функция плавности linear() — График показывает разгон и откат" aria-labelledby="linear-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>linear()</code></p>
+          <h2 id="linear-demo-title">График показывает разгон и откат</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>linear(0, 1)</code></figcaption>
+            <svg class="lesson-svg easing-axes" viewBox="0 0 240 130" role="img" aria-label="Прямая от нулевого до полного пути">
+              <path class="easing-grid" d="M22 18H220 M22 62H220 M22 106H220 M22 18V106 M121 18V106 M220 18V106"/>
+              <path class="easing-axis" d="M22 18V106H220"/>
+              <polyline class="easing-path" points="22,106 220,18"/>
+              <text x="0" y="13">Путь ↑</text><text x="155" y="125">Время →</text>
+            </svg>
+            <p>Равномерное движение.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>linear(0, .85 35%, .75 60%, 1)</code></figcaption>
+            <svg class="lesson-svg easing-axes" viewBox="0 0 240 130" role="img" aria-label="Путь резко растёт, немного убывает и снова растёт">
+              <path class="easing-grid" d="M22 18H220 M22 62H220 M22 106H220 M22 18V106 M121 18V106 M220 18V106"/>
+              <path class="easing-axis" d="M22 18V106H220"/>
+              <polyline class="easing-path" points="22,106 91.3,31.2 140.8,40 220,18"/>
+              <text x="0" y="13">Путь ↑</text><text x="155" y="125">Время →</text>
+            </svg>
+            <p>Спуск графика означает движение назад.</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="mask" data-title="CSS Masks · mask" aria-labelledby="mask-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide slide--ink" id="mask" data-title="CSS Masks · mask" aria-labelledby="mask-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Видимость</p>
+        <h2 class="reveal" id="mask-title"><code>mask</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="mask-about" data-title="CSS Masks · mask — как работает" aria-labelledby="mask-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>mask</code></p>
-          <h2 id="mask-title">У края узор плавно исчезает</h2>
+          <h2 id="mask-about-title">Узор можно постепенно скрыть</h2>
+          <p class="body-copy">Маска работает как слой, управляющий видимостью элемента. В маске с градиентом непрозрачный участок показывает узор полностью, прозрачный скрывает его, а промежуточный пропускает часть.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>mask: none</code></figcaption><div class="stripe-sample" aria-hidden="true"></div></figure>
-          <figure><figcaption><code>mask: linear-gradient(90deg, black, transparent)</code></figcaption><div class="stripe-sample masked" aria-hidden="true"></div></figure>
-        </div>
-        <p class="body-copy reveal">Чёрный непрозрачный участок градиентной маски оставляет узор видимым. По мере снижения непрозрачности маски сквозь узор проступает фон.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>.photo {
+  mask: linear-gradient(90deg, black, transparent);
+}</code></pre>
+          <figcaption>При таком градиенте узор виден слева и плавно исчезает вправо.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="dir" data-title=":dir()" aria-labelledby="dir-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="mask-demo" data-title="CSS Masks · mask — Один узор под разными масками" aria-labelledby="mask-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>mask</code></p>
+          <h2 id="mask-demo-title">Один узор под разными масками</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>none</code></figcaption>
+            <div class="lesson-model mask-model" role="img" aria-label="Полосы внутри прямоугольника"><div class="stripe-sample "></div></div>
+            <p>Узор виден целиком.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>linear-gradient(90deg, …)</code></figcaption>
+            <div class="lesson-model mask-model" role="img" aria-label="Полосы внутри прямоугольника"><div class="stripe-sample masked"></div></div>
+            <p>Правая сторона плавно исчезает.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>radial-gradient(circle, …)</code></figcaption>
+            <div class="lesson-model mask-model" role="img" aria-label="Полосы внутри прямоугольника"><div class="stripe-sample mask-circle"></div></div>
+            <p>Узор остаётся видимым в центре.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="dir" data-title=":dir()" aria-labelledby="dir-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Псевдокласс · Направление текста</p>
+        <h2 class="reveal" id="dir-title"><code>:dir()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="dir-about" data-title=":dir() — как работает" aria-labelledby="dir-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>:dir()</code></p>
-          <h2 id="dir-title">Стрелка следует за направлением текста</h2>
-          <p class="body-copy">У каждой подписи стоит <code>dir=&quot;auto&quot;</code>. Браузер определяет направление по тексту, а <code>:dir(rtl)</code> выбирает подпись с письмом справа налево.</p>
+          <h2 id="dir-about-title">У текста есть начало и конец</h2>
+          <p class="body-copy">Русский текст читается слева направо, арабский — справа налево. Селектор <code>:dir()</code> находит элементы с нужным направлением, в том числе когда браузер определил его сам по тексту через <code>dir=&quot;auto&quot;</code>.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><div class="direction-samples"><p dir="auto">Программа</p><p dir="auto" lang="ar">البرنامج</p></div></div>
-          <pre><code>p::after { content: " →"; }
-p<mark>:dir(rtl)</mark>::after { content: " ←"; }</code></pre>
+        <figure class="lesson-rule reveal">
+          <pre><code>p:dir(ltr)::after { content: &quot; →&quot;; }
+p:dir(rtl)::after { content: &quot; ←&quot;; }</code></pre>
+          <figcaption>Стрелка вставляется после текста и указывает по направлению чтения.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="dir-demo" data-title=":dir() — Стрелка поворачивается вместе с текстом" aria-labelledby="dir-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>:dir()</code></p>
+          <h2 id="dir-demo-title">Стрелка поворачивается вместе с текстом</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>:dir(ltr)</code></figcaption>
+            <div class="lesson-model direction-samples direction-model"><p dir="auto" lang="ru">Программа</p></div>
+            <p>Строка начинается слева.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>:dir(rtl)</code></figcaption>
+            <div class="lesson-model direction-samples direction-model"><p dir="auto" lang="ar">البرنامج</p></div>
+            <p>Строка начинается справа.</p>
+          </figure>
         </div>
+        <p class="lesson-note reveal">У обеих подписей стоит одинаковое <code>dir="auto"</code>.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="exponential" data-title="Степенные функции · pow(), sqrt(), hypot(), log(), exp()" aria-labelledby="exponential-title">
-      <div class="slide__canvas example-layout facts-layout">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функции · Математика</p>
+        <h2 class="reveal lesson-name--stacked" id="exponential-title"><code>pow()<br>sqrt()<br>hypot()<br>log()<br>exp()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="exponential-about" data-title="Степенные функции · pow(), sqrt(), hypot(), log(), exp() — как работает" aria-labelledby="exponential-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>pow() / sqrt() / hypot() / log() / exp()</code></p>
-          <h2 id="exponential-title">Степени и расстояния в CSS</h2>
-          <p class="body-copy">Например, <code>hypot()</code> даёт длину диагонали по двум сторонам. Если аргументы заданы в пикселях, результат тоже будет в пикселях.</p>
+          <h2 id="exponential-about-title">CSS сам вычисляет размер</h2>
+          <p class="body-copy">Эти функции вычисляют числа в CSS. Например, если меняются стороны прямоугольника, <code>hypot()</code> пересчитает его диагональ, а <code>pow()</code> поможет увеличивать размеры по одному и тому же коэффициенту.</p>
         </div>
-        <dl class="feature-facts stagger">
-          <div><dt><code>pow(2, 3)</code></dt><dd>2³ = 8</dd></div>
-          <div><dt><code>sqrt(81)</code></dt><dd>√81 = 9</dd></div>
-          <div><dt><code>hypot(3px, 4px)</code></dt><dd>Диагональ равна 5px</dd></div>
-          <div><dt><code>log(8, 2)</code></dt><dd>Логарифм 8 по основанию 2 равен 3</dd></div>
-          <div><dt><code>exp(1)</code></dt><dd>Число e ≈ 2,718</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="slide" id="scripting" data-title="Медиазапрос scripting" aria-labelledby="scripting-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>@media (scripting)</code></p>
-          <h2 id="scripting-title">Подсказка для режима без скриптов</h2>
-          <p class="body-copy">Значение <code>none</code> означает, что скрипты недоступны или отключены. В таком режиме CSS может показать подсказку к обычной HTML-форме.</p>
-        </div>
-        <div class="example-board reveal">
-          <pre><code>.form-hint { display: none; }
-
-<mark>@media (scripting: none)</mark> {
-  .form-hint { display: block; }
+        <figure class="lesson-rule reveal">
+          <pre><code>.shape {
+  --w: 3rem;
+  --h: 4rem;
+  --diagonal: hypot(var(--w), var(--h));
 }</code></pre>
+          <figcaption>При сторонах 3 и 4 единицы диагональ равна 5.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="exponential-demo" data-title="Степенные функции · pow(), sqrt(), hypot(), log(), exp() — Как найти длину диагонали" aria-labelledby="exponential-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>hypot() / sqrt()</code></p>
+          <h2 id="exponential-demo-title">Как найти длину диагонали</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>hypot(3rem, 4rem) → 5rem</code></figcaption>
+            <svg class="lesson-svg math-triangle" viewBox="0 0 210 135" role="img" aria-label="Прямоугольный треугольник. Катеты 3 и 4, гипотенуза 5">
+              <path d="M40 107H112V11Z"/>
+              <path class="easing-path" d="M40 107L112 11"/>
+              <text x="68" y="127">3</text><text x="124" y="66">4</text><text x="57" y="55">5</text>
+            </svg>
+            <p>Диагональ соединяет дальние углы.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>sqrt(9 + 16) → 5</code></figcaption>
+            <div class="lesson-model math-symbols"><span>3<sup>2</sup></span><i>+</i><span>4<sup>2</sup></span><i>→</i><b>5</b></div>
+            <p>Тот же результат получается через квадратный корень.</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="rect-xywh" data-title="rect() и xywh()" aria-labelledby="rect-xywh-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide" id="exponential-growth" data-title="Степенные функции · pow(), sqrt(), hypot(), log(), exp() — Степень, обратный расчёт и рост" aria-labelledby="exponential-growth-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>pow() / log() / exp()</code></p>
+          <h2 id="exponential-growth-title">Степень, обратный расчёт и рост</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>pow(2, n)</code></figcaption>
+            <div class="lesson-model math-bars"><b style="--measure: pow(2, 1)"><span>2</span></b><b style="--measure: pow(2, 2)"><span>4</span></b><b style="--measure: pow(2, 3)"><span>8</span></b></div>
+            <p>Каждый следующий шаг удваивает размер.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>log(8, 2)</code></figcaption>
+            <div class="lesson-model math-symbols"><b>8</b><i>→</i><span>3</span></div>
+            <p>Сколько удвоений даёт 8, если начать с 1? Три.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>exp(n)</code></figcaption>
+            <div class="lesson-model math-bars"><b style="--measure: exp(0)"><span>1</span></b><b style="--measure: exp(1)"><span>≈ 2,72</span></b><b style="--measure: exp(2)"><span>≈ 7,39</span></b></div>
+            <p>На каждом шаге число умножается примерно на 2,72.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="scripting" data-title="Медиазапрос scripting" aria-labelledby="scripting-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Медиазапрос · Доступность JavaScript</p>
+        <h2 class="reveal" id="scripting-title"><code>scripting</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="scripting-about" data-title="Медиазапрос scripting — как работает" aria-labelledby="scripting-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>scripting</code></p>
+          <h2 id="scripting-about-title">Форма открылась без JavaScript</h2>
+          <p class="body-copy">Медиазапрос <code>scripting</code> позволяет выбрать оформление в зависимости от доступности скриптов. Например, можно показать подсказку, если исчезла проверка формы на JavaScript.</p>
+        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>@media (scripting: none) {
+  .offline-hint { display: block; }
+}</code></pre>
+          <figcaption>CSS показывает запасной текст, когда скрипты отключены или недоступны.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="scripting-demo" data-title="Медиазапрос scripting — Одна форма при разной доступности скриптов" aria-labelledby="scripting-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>@media (scripting)</code></p>
+          <h2 id="scripting-demo-title">Одна форма при разной доступности скриптов</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger scripting-samples">
+          <figure class="lesson-sample">
+            <figcaption><code>enabled</code></figcaption>
+            <div class="lesson-model scripting-model"><div class="mock-input"><span>Электронная почта</span><b>name@example.org</b></div><p>Формат проверяется при вводе.</p></div>
+            <p>Скрипты доступны во время работы страницы.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>none</code></figcaption>
+            <div class="lesson-model scripting-model"><div class="mock-input"><span>Электронная почта</span><b>name@example.org</b></div><p>Адрес проверится после отправки.</p></div>
+            <p>Запасная подсказка видна.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>initial-only</code></figcaption>
+            <div class="lesson-model scripting-model"><div class="mock-input"><span>Электронная почта</span><b>name@example.org</b></div><p>Пример адреса появился при загрузке.</p></div>
+            <p>Скрипты доступны только при начальной загрузке.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Это схема. Переключение значения здесь не отключает JavaScript в браузере.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="rect-xywh" data-title="rect() и xywh()" aria-labelledby="rect-xywh-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функции · Обрезка</p>
+        <h2 class="reveal" id="rect-xywh-title"><code>rect()<br>xywh()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="rect-xywh-about" data-title="rect() и xywh() — как работает" aria-labelledby="rect-xywh-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>rect() / xywh()</code></p>
-          <h2 id="rect-xywh-title">Две записи одного прямоугольника</h2>
+          <h2 id="rect-xywh-about-title">Прямоугольник можно описать четырьмя числами</h2>
+          <p class="body-copy">Обе функции рисуют прямоугольную область. В <code>rect()</code> четыре числа обозначают верх, правый край, низ и левый край. В <code>xywh()</code> сначала идут координаты левого верхнего угла, затем ширина и высота.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>rect(10% 75% 80% 15%)</code></figcaption><div class="shape-frame"><div class="stripe-sample crop-rect"></div></div></figure>
-          <figure><figcaption><code>xywh(15% 10% 60% 70%)</code></figcaption><div class="shape-frame"><div class="stripe-sample crop-xywh"></div></div></figure>
-        </div>
-        <p class="body-copy reveal"><code>rect()</code> задаёт координаты верхнего, правого, нижнего и левого краёв. У <code>xywh()</code> первые два числа задают левый верхний угол, остальные — ширину и высоту.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>clip-path: rect(10% 75% 80% 15%);
+clip-path: xywh(15% 10% 60% 70%);</code></pre>
+          <figcaption>По горизонтали область начинается на 15% и заканчивается на 75%. Её ширина — 60%.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="paint-order" data-title="paint-order" aria-labelledby="paint-order-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide" id="rect-xywh-demo" data-title="rect() и xywh() — Две записи дают одинаковый вырез" aria-labelledby="rect-xywh-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>rect() / xywh()</code></p>
+          <h2 id="rect-xywh-demo-title">Две записи дают одинаковый вырез</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>rect(10% 75% 80% 15%)</code></figcaption>
+            <div class="lesson-model crop-model" role="img" aria-label="Пунктирная исходная рамка и вырезанная прямоугольная область"><div class="shape-frame"><div class="stripe-sample crop-rect"></div></div></div>
+            <p>Верх 10%, правый край 75%, низ 80%, левый край 15%.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>xywh(15% 10% 60% 70%)</code></figcaption>
+            <div class="lesson-model crop-model" role="img" aria-label="Пунктирная исходная рамка и вырезанная прямоугольная область"><div class="shape-frame"><div class="stripe-sample crop-xywh"></div></div></div>
+            <p>Старт 15% по горизонтали и 10% по вертикали. Размер 60% × 70%.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Диагональные полосы видны только внутри выреза.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="paint-order" data-title="paint-order" aria-labelledby="paint-order-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Рисование</p>
+        <h2 class="reveal" id="paint-order-title"><code>paint-order</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="paint-order-about" data-title="paint-order — как работает" aria-labelledby="paint-order-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>paint-order</code></p>
-          <h2 id="paint-order-title">Обводка за заливкой буквы</h2>
+          <h2 id="paint-order-about-title">У буквы есть заливка и обводка</h2>
+          <p class="body-copy">Свойство <code>paint-order</code> определяет порядок рисования. Обводка идёт по контуру и заходит внутрь буквы. Если покрыть её заливкой, тонкие штрихи останутся читаемыми.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>paint-order: normal</code></figcaption><p class="paint-sample">Аа</p></figure>
-          <figure><figcaption><code>paint-order: stroke fill</code></figcaption><p class="paint-sample paint-behind">Аа</p></figure>
-        </div>
-        <p class="body-copy reveal">Слева обводка перекрывает края заливки. При <code>stroke fill</code> браузер сперва рисует обводку, затем заполняет букву и сохраняет толщину её штрихов.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>.letter {
+  -webkit-text-stroke: 6px #365438;
+  paint-order: stroke fill;
+}</code></pre>
+          <figcaption>Здесь браузер рисует обводку, затем заливку.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="white-space-collapse" data-title="white-space-collapse" aria-labelledby="white-space-collapse-title">
-      <div class="slide__canvas comparison-layout comparison-layout--side">
-        <div class="reveal">
+    <section class="slide" id="paint-order-demo" data-title="paint-order — Какая часть обводки остаётся видимой" aria-labelledby="paint-order-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>paint-order</code></p>
+          <h2 id="paint-order-demo-title">Какая часть обводки остаётся видимой</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>normal</code></figcaption>
+            <div class="lesson-model paint-model"><p class="paint-sample ">Аа</p></div>
+            <p>Обводка закрывает края заливки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>stroke fill</code></figcaption>
+            <div class="lesson-model paint-model"><p class="paint-sample paint-behind">Аа</p></div>
+            <p>Заливка закрывает внутреннюю половину обводки.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">В SVG в порядок рисования можно включить <code>markers</code>, например наконечники стрелок.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="white-space-collapse" data-title="white-space-collapse" aria-labelledby="white-space-collapse-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Пробелы</p>
+        <h2 class="reveal lesson-name--long" id="white-space-collapse-title"><code>white-space-collapse</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="white-space-collapse-about" data-title="white-space-collapse — как работает" aria-labelledby="white-space-collapse-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>white-space-collapse</code></p>
-          <h2 id="white-space-collapse-title">Какие пробелы сохраняются?</h2>
+          <h2 id="white-space-collapse-about-title">У текста из файла есть лишние пробелы</h2>
+          <p class="body-copy">Между словами могут быть несколько пробелов, а в исходнике — переводы строки. <code>white-space-collapse</code> определяет, что браузер сохранит при показе.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>white-space-collapse: collapse</code></figcaption><p class="spaces-sample">Зал    А&#10;Вход   2</p></figure>
-          <figure><figcaption><code>white-space-collapse: preserve</code></figcaption><p class="spaces-sample spaces-preserve">Зал    А&#10;Вход   2</p></figure>
-        </div>
-        <p class="body-copy reveal">Исходный текст одинаков. <code>collapse</code> сворачивает пробелы и переводы строк. <code>preserve</code> сохраняет и интервалы между словами, и разрыв строки.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>&lt;p&gt;Зал    А
+Вход   2&lt;/p&gt;
+
+p { white-space-collapse: preserve; }</code></pre>
+          <figcaption>В исходнике «Вход» записан с новой строки. Перед «А» стоят четыре пробела.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="align-content" data-title="align-content в блочной раскладке" aria-labelledby="align-content-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide" id="white-space-collapse-demo" data-title="white-space-collapse — Один исходник, три раскладки текста" aria-labelledby="white-space-collapse-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>white-space-collapse</code></p>
+          <h2 id="white-space-collapse-demo-title">Один исходник, три раскладки текста</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>collapse</code></figcaption>
+            <div class="lesson-model spaces-model"><p class="spaces-sample ">Зал    А&#10;Вход   2</p></div>
+            <p>Пробелы сжались, строки слились.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>preserve-breaks</code></figcaption>
+            <div class="lesson-model spaces-model"><p class="spaces-sample spaces-breaks">Зал    А&#10;Вход   2</p></div>
+            <p>Разрыв строки сохранился, пробелы сжались.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>preserve</code></figcaption>
+            <div class="lesson-model spaces-model"><p class="spaces-sample spaces-preserve">Зал    А&#10;Вход   2</p></div>
+            <p>И пробелы, и разрыв сохранились.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="white-space-collapse-wrapping" data-title="white-space-collapse — Может ли строка разорваться внутри пробелов" aria-labelledby="white-space-collapse-wrapping-title">
+      <div class="slide__canvas lesson-demo lesson-demo--side">
+        <header class="reveal">
+          <p class="eyebrow"><code>white-space-collapse</code></p>
+          <h2 id="white-space-collapse-wrapping-title">Может ли строка разорваться внутри пробелов</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>preserve</code></figcaption>
+            <div class="lesson-model spaces-model"><p class="spaces-sample spaces-edge spaces-preserve">A      B</p></div>
+            <p>Пробелы могут выступить за край перед переносом B.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>break-spaces</code></figcaption>
+            <div class="lesson-model spaces-model"><p class="spaces-sample spaces-edge spaces-wrap">A      B</p></div>
+            <p>После каждого пробела допустим перенос. B смещается внутри второй строки.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">В обоих образцах между A и B шесть пробелов. Пунктир показывает ширину строки.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="align-content" data-title="align-content в блочной раскладке" aria-labelledby="align-content-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Выравнивание</p>
+        <h2 class="reveal" id="align-content-title"><code>align-content</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="align-content-about" data-title="align-content в блочной раскладке — как работает" aria-labelledby="align-content-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>align-content</code></p>
-          <h2 id="align-content-title">Текст по центру обычного блока</h2>
+          <h2 id="align-content-about-title">В блоке осталось свободное место</h2>
+          <p class="body-copy"><code>align-content</code> распределяет свободное место вокруг содержимого. В обычном блоке с горизонтальным текстом оно выравнивает содержимое по высоте. Чтобы увидеть эффект, блок должен быть выше своего содержимого.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>align-content: start</code></figcaption><div class="align-sample">Зал открыт</div></figure>
-          <figure><figcaption><code>align-content: center</code></figcaption><div class="align-sample align-center">Зал открыт</div></figure>
+        <figure class="lesson-rule reveal">
+          <pre><code>.notice {
+  block-size: 8rem;
+  align-content: center;
+}</code></pre>
+          <figcaption>Свободное место делится поровну между верхом и низом.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="align-content-demo" data-title="align-content в блочной раскладке — Одна надпись у разных краёв блока" aria-labelledby="align-content-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>align-content</code></p>
+          <h2 id="align-content-demo-title">Одна надпись у разных краёв блока</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>start</code></figcaption>
+            <div class="lesson-model align-model"><div class="align-sample "><b>Зал открыт</b></div></div>
+            <p>Содержимое у верхнего края.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>center</code></figcaption>
+            <div class="lesson-model align-model"><div class="align-sample align-center"><b>Зал открыт</b></div></div>
+            <p>Отступы сверху и снизу равны.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>end</code></figcaption>
+            <div class="lesson-model align-model"><div class="align-sample align-end"><b>Зал открыт</b></div></div>
+            <p>Содержимое у нижнего края.</p>
+          </figure>
         </div>
-        <p class="body-copy reveal">У обоих блоков есть свободное место по высоте. Значение <code>center</code> распределяет его поровну над содержимым и под ним.</p>
+        <p class="lesson-note reveal">У всех трёх блоков одинаковая высота.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="transform-box" data-title="transform-box" aria-labelledby="transform-box-title">
-      <div class="slide__canvas example-layout example-layout--reverse">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Трансформации SVG</p>
+        <h2 class="reveal" id="transform-box-title"><code>transform-box</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="transform-box-about" data-title="transform-box — как работает" aria-labelledby="transform-box-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>transform-box</code></p>
-          <h2 id="transform-box-title">Вокруг какой точки повернётся фигура?</h2>
-          <p class="body-copy">Пунктир показывает исходное положение. С <code>fill-box</code> центр вращения находится в самой фигуре, с <code>view-box</code> — в центре области SVG.</p>
+          <h2 id="transform-box-about-title">Повороту нужна опорная рамка</h2>
+          <p class="body-copy">Если указать <code>transform-origin: center</code>, поворот идёт вокруг центра опорной рамки. <code>transform-box</code> выбирает эту рамку. Поэтому один и тот же поворот может переместить фигуру.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><div class="svg-samples"><figure><svg viewBox="0 0 100 68" aria-hidden="true"><rect x="17" y="26" width="32" height="16" fill="none" stroke="#516e4e" stroke-dasharray="2 2"/><rect x="17" y="26" width="32" height="16" fill="#548338" style="transform-box: fill-box; transform-origin: center; transform: rotate(45deg)"/></svg><figcaption>fill-box</figcaption></figure><figure><svg viewBox="0 0 100 68" aria-hidden="true"><rect x="17" y="26" width="32" height="16" fill="none" stroke="#516e4e" stroke-dasharray="2 2"/><rect x="17" y="26" width="32" height="16" fill="#548338" style="transform-box: view-box; transform-origin: center; transform: rotate(45deg)"/></svg><figcaption>view-box</figcaption></figure></div></div>
+        <figure class="lesson-rule reveal">
           <pre><code>rect {
-  <mark>transform-box: fill-box;</mark>
+  transform-box: fill-box;
   transform-origin: center;
   transform: rotate(45deg);
 }</code></pre>
-        </div>
+          <figcaption><code>fill-box</code> отправляет точку вращения в центр самой фигуры.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="vertical-controls" data-title="Вертикальные элементы формы" aria-labelledby="vertical-controls-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
-          <p class="eyebrow"><code>writing-mode</code></p>
-          <h2 id="vertical-controls-title">Вертикальная шкала громкости</h2>
-          <p class="body-copy">Подвиньте ползунок вверх. Свойство <code>writing-mode</code> ставит шкалу вертикально, а <code>direction: rtl</code> направляет рост значения снизу вверх.</p>
+    <section class="slide" id="transform-box-demo" data-title="transform-box — Угол один, центры разные" aria-labelledby="transform-box-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>transform-box</code></p>
+          <h2 id="transform-box-demo-title">Угол один, центры разные</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>fill-box</code></figcaption>
+            <svg class="lesson-svg" viewBox="0 0 140 90" role="img" aria-label="Исходный прямоугольник, поворот на 45 градусов и центр вращения в рамке fill-box">
+              <rect x="17" y="25" width="56" height="27" class="svg-guide"/>
+              <rect x="17" y="25" width="56" height="27" class="svg-rotated" style="transform-box: fill-box; transform-origin: center; transform: rotate(45deg)"/>
+              <circle cx="45" cy="38.5" r="2.8" class="svg-pivot"/>
+            </svg>
+            <p>Фигура поворачивается в своём центре.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>view-box</code></figcaption>
+            <svg class="lesson-svg" viewBox="0 0 140 90" role="img" aria-label="Исходный прямоугольник, поворот на 45 градусов и центр вращения в рамке view-box">
+              <rect x="17" y="25" width="56" height="27" class="svg-guide"/>
+              <rect x="17" y="25" width="56" height="27" class="svg-rotated" style="transform-box: view-box; transform-origin: center; transform: rotate(45deg)"/>
+              <circle cx="70" cy="45" r="2.8" class="svg-pivot"/>
+            </svg>
+            <p>Точка вращения — центр всей области SVG.</p>
+          </figure>
         </div>
-        <div class="example-board reveal">
-          <div class="specimen"><label class="gain-sample"><input type="range" min="0" max="100" value="65"><span>Громкость</span></label></div>
-          <pre><code>input[type="range"] {
-  <mark>writing-mode: vertical-lr;</mark>
+        <p class="lesson-note reveal">Точкой отмечен центр вращения. Пунктир показывает исходное положение.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="vertical-controls" data-title="Вертикальные элементы формы" aria-labelledby="vertical-controls-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Направление раскладки</p>
+        <h2 class="reveal" id="vertical-controls-title"><code>writing-mode</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="vertical-controls-about" data-title="Вертикальные элементы формы — как работает" aria-labelledby="vertical-controls-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>writing-mode</code></p>
+          <h2 id="vertical-controls-about-title">Строку можно поставить вертикально</h2>
+          <p class="body-copy"><code>writing-mode</code> определяет, куда идёт строка текста и с какой стороны появляется следующая. Свойство также меняет расположение некоторых элементов формы. Например, ползунок становится вертикальным.</p>
+        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>input[type=&quot;range&quot;] {
+  writing-mode: vertical-lr;
   direction: rtl;
 }</code></pre>
+          <figcaption>На вертикальной шкале <code>direction: rtl</code> направляет рост значения снизу вверх.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="vertical-controls-demo" data-title="Вертикальные элементы формы — Куда сдвигается вторая строка" aria-labelledby="vertical-controls-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>writing-mode</code></p>
+          <h2 id="vertical-controls-demo-title">Куда сдвигается вторая строка</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>horizontal-tb</code></figcaption>
+            <div class="lesson-model writing-model"><p style="writing-mode: horizontal-tb"><b>1</b><span>СТРОКА</span><br><b>2</b><span>СТРОКА</span></p></div>
+            <p>Вторая строка ниже первой.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>vertical-rl</code></figcaption>
+            <div class="lesson-model writing-model"><p style="writing-mode: vertical-rl"><b>1</b><span>СТРОКА</span><br><b>2</b><span>СТРОКА</span></p></div>
+            <p>Вторая строка левее первой.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>vertical-lr</code></figcaption>
+            <div class="lesson-model writing-model"><p style="writing-mode: vertical-lr"><b>1</b><span>СТРОКА</span><br><b>2</b><span>СТРОКА</span></p></div>
+            <p>Вторая строка правее первой.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Окончание <code>rl</code> означает порядок справа налево, <code>lr</code> — слева направо.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="vertical-controls-slider" data-title="Вертикальные элементы формы — Ползунок тоже меняет ось" aria-labelledby="vertical-controls-slider-title">
+      <div class="slide__canvas lesson-demo lesson-demo--side">
+        <header class="reveal">
+          <p class="eyebrow"><code>writing-mode</code></p>
+          <h2 id="vertical-controls-slider-title">Ползунок тоже меняет ось</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>horizontal-tb</code></figcaption>
+            <div class="lesson-model gain-model"><label class="gain-sample gain-horizontal"><span>Громкость</span><input type="range" min="0" max="100" value="65"></label></div>
+            <p>Значение растёт слева направо.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>vertical-lr + direction: rtl</code></figcaption>
+            <div class="lesson-model gain-model"><label class="gain-sample gain-vertical"><span>Громкость</span><input type="range" min="0" max="100" value="65"></label></div>
+            <p>Потяните ползунок вверх. Значение растёт.</p>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="slide" id="state" data-title=":state()" aria-labelledby="state-title">
-      <div class="slide__canvas comparison-layout comparison-layout--side">
-        <div class="reveal">
+    <section class="slide slide--ink" id="state" data-title=":state()" aria-labelledby="state-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Псевдокласс · Пользовательские элементы</p>
+        <h2 class="reveal" id="state-title"><code>:state()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="state-about" data-title=":state() — как работает" aria-labelledby="state-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>:state()</code></p>
-          <h2 id="state-title">Компонент сообщает, что он готов</h2>
+          <h2 id="state-about-title">Компонент сообщает CSS, что он готов</h2>
+          <p class="body-copy">Встроенные поля имеют состояния вроде <code>:checked</code>. У собственного HTML-элемента тоже могут быть именованные состояния. Компонент меняет их через <code>ElementInternals.states</code>, а CSS читает через <code>:state()</code>.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>Внутри конструктора элемента</code></figcaption><pre><code>const internals =
-  this.attachInternals();
-<mark>internals.states.add("ready");</mark></code></pre></figure>
-          <figure><figcaption><code>В таблице стилей</code></figcaption><pre><code>status-lamp<mark>:state(ready)</mark> {
-  color: forestgreen;
-}</code></pre></figure>
+        <figure class="lesson-rule reveal">
+          <pre><code>this.attachInternals().states.add(&quot;ready&quot;);
+
+status-lamp:state(ready) {
+  background: #c5f875;
+}</code></pre>
+          <figcaption>Состояние <code>ready</code> появляется в CSS сразу после добавления в компоненте.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="state-demo" data-title=":state() — Включите индикатор состояния" aria-labelledby="state-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>:state()</code></p>
+          <h2 id="state-demo-title">Включите индикатор состояния</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>states.delete(&#x27;ready&#x27;)</code></figcaption>
+            <status-lamp class="status-model"><span>Ожидание</span></status-lamp>
+            <p>Нейтральное состояние до готовности.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>states.add(&#x27;ready&#x27;)</code></figcaption>
+            <status-lamp class="status-model" data-ready><span>Готово</span></status-lamp>
+            <p>Нажмите индикатор, чтобы убрать или вернуть <code>ready</code>.</p>
+          </figure>
         </div>
-        <p class="body-copy reveal">Внутри пользовательского элемента <code>ElementInternals.states</code> хранит именованные состояния. Когда компонент добавляет <code>ready</code>, страница может оформить его через <code>:state(ready)</code>.</p>
+        <p class="lesson-note reveal">Зелёная заливка появляется через селектор <code>:state(ready)</code>.</p>
       </div>
     </section>
 
     <section class="slide slide--ink" id="round" data-title="round(), mod(), rem()" aria-labelledby="round-title">
-      <div class="slide__canvas example-layout facts-layout">
-        <div class="example-copy reveal">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функции · Шаг и остаток</p>
+        <h2 class="reveal lesson-name--stacked" id="round-title"><code>round()<br>mod()<br>rem()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="round-about" data-title="round(), mod(), rem() — как работает" aria-labelledby="round-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>round() / mod() / rem()</code></p>
-          <h2 id="round-title">Округление и остаток</h2>
-          <p class="body-copy"><code>round()</code> округляет до заданного шага. У <code>mod()</code> результат получает знак делителя, у <code>rem()</code> — знак делимого. Разница видна на отрицательных числах.</p>
+          <h2 id="round-about-title">Размер можно привязать к шагу сетки</h2>
+          <p class="body-copy">Если сетка размечена через 8 px, а расчёт дал 53 px, <code>round()</code> выбирает подходящую отметку. <code>mod()</code> и <code>rem()</code> дают остаток от деления. На отрицательных числах их результаты могут различаться.</p>
         </div>
-        <dl class="feature-facts stagger">
-          <div><dt><code>round(nearest, 53px, 8px)</code></dt><dd>56px</dd></div>
-          <div><dt><code>mod(-5, 3)</code></dt><dd>1</dd></div>
-          <div><dt><code>rem(-5, 3)</code></dt><dd>−2</dd></div>
-        </dl>
+        <figure class="lesson-rule reveal">
+          <pre><code>inline-size: round(nearest, 53px, 8px);</code></pre>
+          <figcaption>Ближайшая отметка — 56 px. Отметка слева — 48 px.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="zoom" data-title="zoom" aria-labelledby="zoom-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide" id="round-grid" data-title="round(), mod(), rem() — К какой отметке округлится 53 px" aria-labelledby="round-grid-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>round()</code></p>
+          <h2 id="round-grid-title">К какой отметке округлится 53 px</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>down</code></figcaption>
+            <div class="lesson-model round-ruler" style="--result: round(down, 53, 8)" role="img" aria-label="Шкала от 40 до 64. Риска — исходное число 53, круг — округлённый результат."><span>40</span><span>48</span><span>56</span><span>64</span><i></i><b></b></div>
+            <p>Вниз до 48 px.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>nearest</code></figcaption>
+            <div class="lesson-model round-ruler" style="--result: round(nearest, 53, 8)" role="img" aria-label="Шкала от 40 до 64. Риска — исходное число 53, круг — округлённый результат."><span>40</span><span>48</span><span>56</span><span>64</span><i></i><b></b></div>
+            <p>До ближайшей отметки 56 px.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>up</code></figcaption>
+            <div class="lesson-model round-ruler" style="--result: round(up, 53, 8)" role="img" aria-label="Шкала от 40 до 64. Риска — исходное число 53, круг — округлённый результат."><span>40</span><span>48</span><span>56</span><span>64</span><i></i><b></b></div>
+            <p>Вверх до 56 px.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">Тонкая риска указывает на 53. Круг показывает результат. Есть также <code>to-zero</code> — округление к нулю.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="round-remainder" data-title="round(), mod(), rem() — Два остатка на числовой оси" aria-labelledby="round-remainder-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>mod() / rem()</code></p>
+          <h2 id="round-remainder-title">Два остатка на числовой оси</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>mod(-5, 3)</code></figcaption>
+            <div class="lesson-model remainder-ruler" style="--result: mod(-5, 3)"><span>−2</span><span>−1</span><span>0</span><span>1</span><span>2</span><b></b></div>
+            <p>Результат 1. Знак берётся у делителя 3.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>rem(-5, 3)</code></figcaption>
+            <div class="lesson-model remainder-ruler" style="--result: rem(-5, 3)"><span>−2</span><span>−1</span><span>0</span><span>1</span><span>2</span><b></b></div>
+            <p>Результат −2. Знак берётся у делимого −5.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="zoom" data-title="zoom" aria-labelledby="zoom-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Масштаб</p>
+        <h2 class="reveal" id="zoom-title"><code>zoom</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="zoom-about" data-title="zoom — как работает" aria-labelledby="zoom-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>zoom</code></p>
-          <h2 id="zoom-title">Масштаб с учётом раскладки</h2>
+          <h2 id="zoom-about-title">Метка растёт и подвигает соседей</h2>
+          <p class="body-copy"><code>zoom</code> масштабирует элемент и меняет место, которое он занимает. Если увеличить метку в строке, следующий текст начнётся дальше. При уменьшении она займёт меньше места.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>zoom: 1</code></figcaption><p class="zoom-sample"><b>Аа</b> Текст</p></figure>
-          <figure><figcaption><code>zoom: 1.5</code></figcaption><p class="zoom-sample"><b class="zoom-large">Аа</b> Текст</p></figure>
-        </div>
-        <p class="body-copy reveal">Метка с <code>zoom: 1.5</code> становится в полтора раза крупнее и занимает больше места в строке. Следующее за ней слово сдвигается.</p>
+        <figure class="lesson-rule reveal">
+          <pre><code>.tag { zoom: 1.5; }</code></pre>
+          <figcaption>Размер 1,5 можно записать и как <code>150%</code>.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide" id="light-dark" data-title="light-dark() · две темы" aria-labelledby="color-title">
-      <div class="slide__canvas example-layout">
-        <div class="example-copy reveal">
+    <section class="slide" id="zoom-demo" data-title="zoom — Как смещается следующий текст" aria-labelledby="zoom-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>zoom</code></p>
+          <h2 id="zoom-demo-title">Как смещается следующий текст</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>zoom: 0.75</code></figcaption>
+            <div class="lesson-model zoom-model"><p class="zoom-sample"><b class="zoom-small">Аа</b> <span>Следом</span></p></div>
+            <p>Метка меньше, соседний текст ближе.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>zoom: 1</code></figcaption>
+            <div class="lesson-model zoom-model"><p class="zoom-sample"><b class="">Аа</b> <span>Следом</span></p></div>
+            <p>Исходный размер.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>zoom: 1.5</code></figcaption>
+            <div class="lesson-model zoom-model"><p class="zoom-sample"><b class="zoom-large">Аа</b> <span>Следом</span></p></div>
+            <p>Крупная метка занимает больше места.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="zoom-layout" data-title="zoom — Когда место в строке должно сохраниться" aria-labelledby="zoom-layout-title">
+      <div class="slide__canvas lesson-demo lesson-demo--side">
+        <header class="reveal">
+          <p class="eyebrow"><code>zoom / transform</code></p>
+          <h2 id="zoom-layout-title">Когда место в строке должно сохраниться</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>zoom: 1.5</code></figcaption>
+            <div class="lesson-model zoom-model"><p class="zoom-sample"><b class="zoom-large">Аа</b> <span>Следом</span></p></div>
+            <p>Раскладка пересчитывается под увеличенную метку.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>transform: scale(1.5)</code></figcaption>
+            <div class="lesson-model zoom-model"><p class="zoom-sample"><b class="zoom-transform">Аа</b> <span>Следом</span></p></div>
+            <p>Метка рисуется крупнее, а начало соседнего текста остаётся на месте.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="light-dark" data-title="light-dark() · две темы" aria-labelledby="color-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Функция · Цветовая схема</p>
+        <h2 class="reveal" id="color-title"><code>light-dark()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="light-dark-about" data-title="light-dark() · две темы — как работает" aria-labelledby="light-dark-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>light-dark()</code></p>
-          <h2 id="color-title">Две темы,<br> одно свойство</h2>
-          <p class="body-copy"><code>light-dark()</code> выбирает первый цвет в светлой схеме и второй в тёмной. Переключите схему образца, чтобы увидеть результат.</p>
+          <h2 id="light-dark-about-title">Один цвет для света, другой для темноты</h2>
+          <p class="body-copy"><code>light-dark()</code> принимает два значения. При светлой цветовой схеме браузер берёт первое, при тёмной — второе. Схему можно указать для всего сайта или отдельного блока.</p>
         </div>
-        <div class="example-board reveal">
-          <div class="palette-demo">
-            <span class="palette-type" aria-hidden="true">Aa</span>
-            <label class="theme-toggle"><input type="checkbox"> Тёмная схема</label>
-          </div>
-          <pre><code><em>.sample</em> {
-  color-scheme: light dark;
-  color: <mark>light-dark(#17251c, #caf778);</mark>
-}</code></pre>
-        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>:root { color-scheme: light dark; }
+.title { color: light-dark(#17251c, #c5f875); }</code></pre>
+          <figcaption><code>color-scheme: light dark</code> разрешает обе схемы. Браузер может выбрать ту, которую предпочитает пользователь.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="slide slide--mint" id="balance" data-title="text-wrap: balance · баланс строк" aria-labelledby="balance-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal"><p class="eyebrow"><code>text-wrap: balance</code></p><h2 id="balance-title">Как убрать одинокое слово?</h2></div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>text-wrap: wrap</code></figcaption><p class="wrap-sample">Как браузер переносит слова</p></figure>
-          <figure><figcaption><code>text-wrap: balance</code></figcaption><p class="wrap-sample balanced">Как браузер переносит слова</p></figure>
+    <section class="slide" id="light-dark-demo" data-title="light-dark() · две темы — Переключите схему и сравните цвета" aria-labelledby="light-dark-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>light-dark()</code></p>
+          <h2 id="light-dark-demo-title">Переключите схему и сравните цвета</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>light</code></figcaption>
+            <div class="palette-demo lesson-palette">
+              <span class="palette-type">Aa</span>
+              <label class="theme-toggle"><input type="checkbox"> Тёмная схема</label>
+            </div>
+            <p>По умолчанию выбран первый цвет.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>dark</code></figcaption>
+            <div class="palette-demo lesson-palette">
+              <span class="palette-type">Aa</span>
+              <label class="theme-toggle"><input type="checkbox" checked> Тёмная схема</label>
+            </div>
+            <p>При включённой тёмной схеме выбран второй цвет.</p>
+          </figure>
         </div>
-        <p class="body-copy reveal">При одинаковой ширине блока <code>balance</code> подбирает переносы так, чтобы строки были ближе по длине.</p>
+        <p class="lesson-note reveal">Флажки переключают схему каждого образца. В примере функция меняет и цвет букв, и фон.</p>
       </div>
     </section>
 
-    <section class="slide" id="gradient-interpolation" data-title="Gradient interpolation · интерполяция цветов" aria-labelledby="gradient-interpolation-title">
-      <div class="slide__canvas comparison-layout">
-        <div class="reveal">
+    <section class="slide slide--ink" id="balance" data-title="text-wrap: balance · баланс строк" aria-labelledby="balance-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Свойство · Длина строк</p>
+        <h2 class="reveal" id="balance-title"><code>text-wrap</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="balance-about" data-title="text-wrap: balance · баланс строк — как работает" aria-labelledby="balance-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
+          <p class="eyebrow"><code>text-wrap</code></p>
+          <h2 id="balance-about-title">Последнее слово осталось в одиночестве</h2>
+          <p class="body-copy">При обычном переносе браузер заполняет строку, пока помещается ещё одно слово. <code>text-wrap: balance</code> выбирает места переноса так, чтобы строки короткого заголовка были ближе по длине.</p>
+        </div>
+        <figure class="lesson-rule reveal">
+          <pre><code>h1 { text-wrap: balance; }</code></pre>
+          <figcaption>Ширина заголовка остаётся прежней. Меняются места, где начинаются новые строки.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="balance-demo" data-title="text-wrap: balance · баланс строк — Где браузер разорвёт заголовок" aria-labelledby="balance-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>text-wrap</code></p>
+          <h2 id="balance-demo-title">Где браузер разорвёт заголовок</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--2 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>wrap</code></figcaption>
+            <div class="lesson-model wrap-model"><p class="wrap-sample lesson-wrap ">Как браузер переносит слова</p></div>
+            <p>Первая строка набирает столько слов, сколько поместится.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>balance</code></figcaption>
+            <div class="lesson-model wrap-model"><p class="wrap-sample lesson-wrap balanced">Как браузер переносит слова</p></div>
+            <p>Слова распределены по более ровным строкам.</p>
+          </figure>
+        </div>
+        <p class="lesson-note reveal">У образцов одинаковая ширина. Для основного текста есть <code>pretty</code>, которым браузер может ослабить отдельные неудачные переносы.</p>
+      </div>
+    </section>
+
+    <section class="slide slide--ink" id="gradient-interpolation" data-title="Gradient interpolation · интерполяция цветов" aria-labelledby="gradient-interpolation-title">
+      <div class="slide__canvas lesson-title">
+        <p class="eyebrow reveal">Синтаксис · Цвет</p>
+        <h2 class="reveal lesson-name--long" id="gradient-interpolation-title"><code>Gradient interpolation</code></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--mint" id="gradient-interpolation-about" data-title="Gradient interpolation · интерполяция цветов — как работает" aria-labelledby="gradient-interpolation-about-title">
+      <div class="slide__canvas lesson-about">
+        <div class="lesson-copy reveal">
           <p class="eyebrow"><code>Gradient interpolation</code></p>
-          <h2 id="gradient-interpolation-title">Какой цвет окажется посередине?</h2>
+          <h2 id="gradient-interpolation-about-title">Между двумя цветами есть разные маршруты</h2>
+          <p class="body-copy">Браузер вычисляет промежуточные оттенки градиента в выбранном цветовом пространстве. Это способ представить цвет числами. Даже с одинаковыми цветами по краям середина полосы может отличаться.</p>
         </div>
-        <div class="comparison stagger">
-          <figure><figcaption><code>linear-gradient(90deg in srgb, …)</code></figcaption><div class="gradient-sample gradient-srgb" aria-hidden="true"></div></figure>
-          <figure><figcaption><code>linear-gradient(90deg in oklch, …)</code></figcaption><div class="gradient-sample gradient-oklch" aria-hidden="true"></div></figure>
+        <figure class="lesson-rule reveal">
+          <pre><code>background: linear-gradient(
+  90deg in oklch,
+  #7046cf, #c5f875
+);</code></pre>
+          <figcaption>Фраза <code>in oklch</code> задаёт способ вычисления цветов между двумя концами.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="gradient-interpolation-demo" data-title="Gradient interpolation · интерполяция цветов — Что видно в середине градиента" aria-labelledby="gradient-interpolation-demo-title">
+      <div class="slide__canvas lesson-demo">
+        <header class="reveal">
+          <p class="eyebrow"><code>linear-gradient()</code></p>
+          <h2 id="gradient-interpolation-demo-title">Что видно в середине градиента</h2>
+        </header>
+        <div class="lesson-samples lesson-samples--3 stagger">
+          <figure class="lesson-sample">
+            <figcaption><code>in srgb</code></figcaption>
+            <div class="lesson-model gradient-model" role="img" aria-label="Цветовой переход между фиолетовым и зелёным со стрелкой у середины"><div class="gradient-sample gradient-srgb"></div><div class="gradient-marker">↑</div></div>
+            <p>Середина уходит в приглушённый серо-зелёный.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>in oklab</code></figcaption>
+            <div class="lesson-model gradient-model" role="img" aria-label="Цветовой переход между фиолетовым и зелёным со стрелкой у середины"><div class="gradient-sample gradient-oklab"></div><div class="gradient-marker">↑</div></div>
+            <p>Переход идёт через более светлые приглушённые оттенки.</p>
+          </figure>
+          <figure class="lesson-sample">
+            <figcaption><code>in oklch</code></figcaption>
+            <div class="lesson-model gradient-model" role="img" aria-label="Цветовой переход между фиолетовым и зелёным со стрелкой у середины"><div class="gradient-sample gradient-oklch"></div><div class="gradient-marker">↑</div></div>
+            <p>Переход заметнее проходит через синие и бирюзовые оттенки.</p>
+          </figure>
         </div>
-        <p class="body-copy reveal">У полос одинаковые крайние цвета. В первой промежуточные оттенки вычисляются в <code>sRGB</code>, во второй — в <code>OkLCh</code>. В середине первого градиента виден серый, второго — бирюзовый.</p>
+        <p class="lesson-note reveal">У всех полос одинаковые крайние цвета. Стрелка отмечает середину.</p>
       </div>
     </section>
 
