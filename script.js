@@ -2,45 +2,15 @@ const deck = document.querySelector('.slides');
 const slides = [...deck.querySelectorAll(':scope > section')];
 const overview = document.querySelector('#open-index');
 const fullscreen = document.querySelector('#fullscreen');
+const baseline = document.querySelector('#baseline');
 
-const cssTokens = [
-  /(?<comment>\/\*[\s\S]*?\*\/)/,
-  /(?<string>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/,
-  /(?<atrule>@[\w-]+)/,
-  /(?<=^|[{};])\s*(?<selector>[^@\s{};/][^{};]*?)(?=\s*\{)/,
-  /(?<property>[-\w]+)(?=\s*:)/,
-  /(?<function>[-\w]+)(?=\()/,
-  /(?<number>#[\da-fA-F]{3,8}\b|(?<![\w-])[+-]?(?:\d*\.\d+|\d+)(?:[a-zA-Z]+|%)?)/,
-];
-const cssSyntax = new RegExp(cssTokens.map(token => token.source).join('|'), 'g');
-const htmlSyntax = /(?<comment><!--[\s\S]*?-->)|(?<tag><\/?[a-zA-Z][\w:-]*(?:"[^"]*"|'[^']*'|[^<>"'])*>)|(?<entity>&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);)/gi;
-const htmlTagSyntax = /(?<string>"[^"]*"|'[^']*')|(?<attribute>[\w:-]+)(?=\s*=)/g;
-
-function highlightSyntax(source, syntax, language) {
-  const highlighted = document.createDocumentFragment();
-  let offset = 0;
-  for (const match of source.matchAll(syntax)) {
-    const [type, token] = Object.entries(match.groups).find(([, value]) => value !== undefined);
-    const start = match.index + match[0].length - token.length;
-    const span = document.createElement('span');
-    span.className = language + '-' + type;
-    if (type === 'tag') span.append(highlightSyntax(token, htmlTagSyntax, language));
-    else span.textContent = token;
-    highlighted.append(source.slice(offset, start), span);
-    offset = start + token.length;
-  }
-  highlighted.append(source.slice(offset));
-  return highlighted;
-}
-
-for (const code of deck.querySelectorAll('.lesson-rule pre > code')) {
-  const isHTML = code.classList.contains('language-html');
-  const syntax = isHTML ? htmlSyntax : cssSyntax;
-  const language = isHTML ? 'html' : 'css';
-  for (const node of [...code.childNodes]) {
-    if (node.nodeType === Node.TEXT_NODE) {
-      node.replaceWith(highlightSyntax(node.data, syntax, language));
-    }
+const firstStops = [];
+const stops = [];
+for (const [slideIndex, slide] of slides.entries()) {
+  firstStops.push(stops.length);
+  const phaseStops = [...slide.querySelectorAll(':scope > [data-slide-stop]')];
+  for (const element of phaseStops.length ? phaseStops : [slide]) {
+    stops.push({ element, slideIndex });
   }
 }
 
@@ -54,7 +24,7 @@ const links = slides.map((slide, index) => {
   link.addEventListener('click', event => {
     event.preventDefault();
     dialog.close();
-    goTo(index, 'instant');
+    goTo(firstStops[index], 'instant');
   });
   const item = document.createElement('li');
   item.append(link);
@@ -62,11 +32,13 @@ const links = slides.map((slide, index) => {
   return link;
 });
 
-let current = 0;
+let current = -1;
+let currentStop = 0;
 let destination = null;
 
-function select(slide) {
-  current = slides.indexOf(slide);
+function select(slideIndex) {
+  if (slideIndex === current) return;
+  current = slideIndex;
   for (const [index, item] of slides.entries()) {
     const active = index === current;
     item.classList.toggle('is-current', active);
@@ -85,20 +57,33 @@ function select(slide) {
 }
 
 function goTo(index, behavior = 'auto') {
-  const target = Math.max(0, Math.min(index, slides.length - 1));
-  destination = target === current ? null : target;
-  slides[target].scrollIntoView({ block: 'start', behavior });
+  const target = Math.max(0, Math.min(index, stops.length - 1));
+  destination = target === currentStop ? null : target;
+  const stop = stops[target];
+  if (stop.slideIndex === current) showPhase(stop.element);
+  stop.element.scrollIntoView({ block: 'start', behavior });
 }
 
 function step(direction) {
-  goTo((destination ?? current) + direction);
+  goTo((destination ?? currentStop) + direction);
+}
+
+function showPhase(element) {
+  const phase = element?.dataset.slideStop;
+  if (phase !== undefined && phase !== baseline.dataset.phase) baseline.dataset.phase = phase;
 }
 
 function handleSnapChange(event) {
-  if (!event.snapTargetBlock) return;
-  select(event.snapTargetBlock);
-  if (current === destination) destination = null;
+  const index = stops.findIndex(({ element }) => element === event.snapTargetBlock);
+  if (index < 0) return;
+  currentStop = index;
+  showPhase(stops[index].element);
+  select(stops[index].slideIndex);
+  if (currentStop === destination) destination = null;
 }
+deck.addEventListener('scrollsnapchanging', event => {
+  if (destination === null && baseline.classList.contains('is-current')) showPhase(event.snapTargetBlock);
+});
 deck.addEventListener('touchstart', () => { destination = null; }, { passive: true });
 
 overview.addEventListener('click', () => {
@@ -167,7 +152,7 @@ function indexFromHash() {
 
 window.addEventListener('hashchange', () => {
   const index = indexFromHash();
-  if (index >= 0) goTo(index, 'instant');
+  if (index >= 0) goTo(firstStops[index], 'instant');
 });
 
 history.scrollRestoration = 'manual';
@@ -175,8 +160,9 @@ const pageNumber = Number(new URLSearchParams(location.search).get('pageNumber')
 const initialIndex = Number.isInteger(pageNumber) && pageNumber >= 1 && pageNumber <= slides.length
   ? pageNumber - 1
   : Math.max(0, indexFromHash());
-select(slides[initialIndex]);
-goTo(initialIndex, 'instant');
+currentStop = firstStops[initialIndex];
+select(initialIndex);
+goTo(currentStop, 'instant');
 
 // Первое событие привязки может относиться к позиции до восстановления слайда.
 requestAnimationFrame(() => deck.addEventListener('scrollsnapchange', handleSnapChange));

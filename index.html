@@ -7,7 +7,7 @@
   <title>CSS 2026</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <!-- Оглавление и навигация используют section внутри main. Новому слайду
@@ -42,30 +42,47 @@
       </div>
     </section>
 
-    <section class="slide slide--ink" id="baseline" data-title="Как читать Baseline" aria-labelledby="baseline-title">
-      <div class="slide__canvas baseline-layout">
-        <div class="reveal">
-          <h2 id="baseline-title">Когда поддержка<br> становится широкой?</h2>
-        </div>
-        <div class="baseline-definition reveal">
-          <p class="time-stat"><b>30</b> месяцев</p>
-        </div>
-        <div class="stagger">
-          <div class="timeline" role="group" aria-label="Шкала времени с шагом в один месяц">
-            <div class="timeline-axis" aria-hidden="true"></div>
-            <div class="timeline-dates">
-              <time datetime="2024-06">06.2024</time>
-              <time datetime="2024-12">12.2024</time>
-              <time datetime="2025-12">12.2025</time>
-              <time datetime="2026-12">12.2026</time>
+    <section class="slide slide--ink slide--sequence" id="baseline" data-phase="0" data-title="Как читать Baseline" aria-labelledby="baseline-title">
+      <div class="baseline-stage">
+        <div class="slide__canvas baseline-layout">
+          <header class="reveal">
+            <p class="sample-label">Baseline · <code>:has()</code></p>
+            <h2 id="baseline-title">Когда поддержка<br> становится широкой?</h2>
+          </header>
+          <ol class="baseline-phases">
+            <li class="baseline-phase baseline-phase--new">
+              <strong lang="en"><span>Newly</span> <span>available</span></strong>
+              <p>Поддержка во всех основных браузерах</p>
+            </li>
+            <li class="baseline-phase baseline-phase--wide">
+              <strong lang="en"><span>Widely</span> <span>available</span></strong>
+              <p>Через 30 месяцев</p>
+            </li>
+            <li class="baseline-phase baseline-phase--now">
+              <strong><time datetime="2026-12"><span>Декабрь</span> <span>2026</span></time></strong>
+              <p>Сегодня · поддержка уже широкая</p>
+            </li>
+          </ol>
+          <figure class="baseline-scale" aria-label="Шкала поддержки :has() с декабря 2023 по декабрь 2026">
+            <div class="baseline-ruler" aria-hidden="true">
+              <div class="baseline-ruler__zoom">
+                <div class="baseline-ruler__ticks"></div>
+                <div class="baseline-ruler__trail"></div>
+                <div class="baseline-ruler__milestone"></div>
+                <div class="baseline-ruler__cursor"><i></i></div>
+              </div>
             </div>
-          </div>
-          <div class="timeline-example" role="group" aria-label="Пример для :has()">
-            <div><strong>Newly available</strong></div>
-            <div><strong>Widely available</strong></div>
-          </div>
+            <figcaption class="baseline-dates">
+              <time datetime="2023-12" aria-label="Декабрь 2023, Newly available">12.2023</time>
+              <div class="baseline-date--wide"><time datetime="2026-06" aria-label="Июнь 2026, Widely available">06.2026</time></div>
+              <time class="baseline-date--now" datetime="2026-12" aria-label="Декабрь 2026, текущая дата">12.2026</time>
+            </figcaption>
+          </figure>
         </div>
       </div>
+      <div class="slide__stop" data-slide-stop="0" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="1" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="2" aria-hidden="true"></div>
     </section>
 
     <!-- TWO VALUE DISPLAY -->
