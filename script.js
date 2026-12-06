@@ -3,6 +3,47 @@ const slides = [...deck.querySelectorAll(':scope > section')];
 const overview = document.querySelector('#open-index');
 const fullscreen = document.querySelector('#fullscreen');
 
+const cssTokens = [
+  /(?<comment>\/\*[\s\S]*?\*\/)/,
+  /(?<string>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/,
+  /(?<atrule>@[\w-]+)/,
+  /(?<=^|[{};])\s*(?<selector>[^@\s{};/][^{};]*?)(?=\s*\{)/,
+  /(?<property>[-\w]+)(?=\s*:)/,
+  /(?<function>[-\w]+)(?=\()/,
+  /(?<number>#[\da-fA-F]{3,8}\b|(?<![\w-])[+-]?(?:\d*\.\d+|\d+)(?:[a-zA-Z]+|%)?)/,
+];
+const cssSyntax = new RegExp(cssTokens.map(token => token.source).join('|'), 'g');
+const htmlSyntax = /(?<comment><!--[\s\S]*?-->)|(?<tag><\/?[a-zA-Z][\w:-]*(?:"[^"]*"|'[^']*'|[^<>"'])*>)|(?<entity>&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);)/gi;
+const htmlTagSyntax = /(?<string>"[^"]*"|'[^']*')|(?<attribute>[\w:-]+)(?=\s*=)/g;
+
+function highlightSyntax(source, syntax, language) {
+  const highlighted = document.createDocumentFragment();
+  let offset = 0;
+  for (const match of source.matchAll(syntax)) {
+    const [type, token] = Object.entries(match.groups).find(([, value]) => value !== undefined);
+    const start = match.index + match[0].length - token.length;
+    const span = document.createElement('span');
+    span.className = language + '-' + type;
+    if (type === 'tag') span.append(highlightSyntax(token, htmlTagSyntax, language));
+    else span.textContent = token;
+    highlighted.append(source.slice(offset, start), span);
+    offset = start + token.length;
+  }
+  highlighted.append(source.slice(offset));
+  return highlighted;
+}
+
+for (const code of deck.querySelectorAll('.lesson-rule pre > code')) {
+  const isHTML = code.classList.contains('language-html');
+  const syntax = isHTML ? htmlSyntax : cssSyntax;
+  const language = isHTML ? 'html' : 'css';
+  for (const node of [...code.childNodes]) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.replaceWith(highlightSyntax(node.data, syntax, language));
+    }
+  }
+}
+
 const dialog = document.querySelector('.slide-index');
 const list = dialog.querySelector('ol');
 const links = slides.map((slide, index) => {
@@ -70,8 +111,14 @@ dialog.addEventListener('click', event => {
 
 const keys = new Map([['ArrowDown', 1], ['PageDown', 1], ['ArrowUp', -1], ['PageUp', -1]]);
 document.addEventListener('keydown', event => {
-  if (dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+  if (event.code === 'KeyF' && document.fullscreenEnabled) {
+    event.preventDefault();
+    if (!event.repeat) toggleFullscreen();
+    return;
+  }
+  if (dialog.open) return;
   let direction = keys.get(event.key);
   if (event.key === ' ' && !event.target.closest('button, a')) direction = event.shiftKey ? -1 : 1;
   if (!direction) return;
@@ -101,7 +148,9 @@ deck.addEventListener('wheel', event => {
 }, { passive: false });
 
 fullscreen.hidden = !document.fullscreenEnabled;
-fullscreen.addEventListener('click', async () => {
+fullscreen.addEventListener('click', toggleFullscreen);
+
+async function toggleFullscreen() {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
@@ -109,12 +158,7 @@ fullscreen.addEventListener('click', async () => {
     // Среда показа может запретить полноэкранный режим (например, во фрейме).
     fullscreen.hidden = true;
   }
-});
-document.addEventListener('fullscreenchange', () => {
-  const label = document.fullscreenElement ? 'Выйти из полного экрана' : 'На весь экран';
-  fullscreen.setAttribute('aria-label', label);
-  fullscreen.title = label;
-});
+}
 
 function indexFromHash() {
   const anchor = document.getElementById(location.hash.slice(1));
