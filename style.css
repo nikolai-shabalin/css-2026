@@ -1102,12 +1102,12 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 .layout-image-set h2 { font-size: min(14cqw, 31cqh, 11rem); }
 
-:is(.layout-picture-for-css, .layout-preload-intro) h2 {
+:is(.layout-picture-for-css, .layout-image-loading-intro) h2 {
   font-size: min(12cqw, 22cqh, 10rem);
   line-height: 1.02;
 }
 
-.layout-picture-for-css code, .layout-preload-intro h2 span {
+.layout-picture-for-css code, .layout-image-loading-intro h2 span {
   display: block;
   color: var(--accent);
 }
