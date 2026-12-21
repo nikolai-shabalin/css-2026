@@ -123,6 +123,73 @@
       <div class="slide__stop" data-slide-stop="tree-next" data-example-current="has-tree-catalog" aria-hidden="true"></div>
     </section>
 
+    <section class="slide" id="nesting-preprocessors" aria-label="SASS и LESS">
+      <div class="slide__canvas layout-nesting-intro">
+        <h2 class="nesting-tools reveal"><span>SASS</span> <span>LESS</span></h2>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence" id="nesting-css" data-phase="title" aria-label="CSS Nesting">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-nesting reveal">
+          <p class="nesting-display" aria-hidden="true">CSS</p>
+          <article class="nesting-lesson" aria-labelledby="nesting-title">
+            <h2 id="nesting-title">CSS Nesting</h2>
+
+            <div class="nesting-examples">
+              <div class="nesting-comparison nesting-comparison--button">
+                <figure class="nesting-code nesting-code--nested">
+                  <figcaption>С вложенностью</figcaption>
+                  <pre><code class="language-css"><span class="token selector">.button</span><span class="nesting-added token punctuation"> {</span>
+  <span class="nesting-added nesting-ampersand">&amp;</span><span class="nesting-move nesting-move--selector"><span class="token function">:hover</span> <span class="token punctuation">{</span></span>
+<span class="nesting-move nesting-move--body">    <span class="token property">color</span><span class="token punctuation">:</span> indigo<span class="token punctuation">;</span></span>
+  <span class="nesting-move nesting-move--body token punctuation">}</span>
+
+  <span class="nesting-after"><span class="nesting-after-ampersand nesting-ampersand">&amp;</span><span class="nesting-move nesting-move--selector token selector"><span class="token function">::after</span> <span class="token punctuation">{</span></span>
+<span class="nesting-move nesting-move--body">    <span class="token property">content</span><span class="token punctuation">:</span> <span class="token string">" →"</span><span class="token punctuation">;</span></span>
+  <span class="nesting-move nesting-move--body token punctuation">}</span></span>
+<span class="nesting-move nesting-move--close"><span class="nesting-added token punctuation">}</span></span></code></pre>
+                </figure>
+                <figure class="nesting-code">
+                  <figcaption>Без вложенности</figcaption>
+                  <pre><code class="language-css"><span class="token selector">.button</span><span class="token function">:hover</span> {
+  color: indigo;
+}
+
+<span class="nesting-after"><span class="token selector">.button</span><span class="token function">::after</span> <span class="token punctuation">{</span>
+  <span class="token property">content</span><span class="token punctuation">:</span> <span class="token string">" →"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></span></code></pre>
+                </figure>
+              </div>
+
+              <div class="nesting-comparison nesting-comparison--parent">
+                <figure class="nesting-code">
+                  <figcaption>С вложенностью</figcaption>
+                  <pre><code class="language-css">.button {
+  <span class="token selector">.theme-dark</span> <span class="nesting-ampersand">&amp;</span> {
+    color: white;
+  }
+}</code></pre>
+                </figure>
+                <figure class="nesting-code">
+                  <figcaption>Без вложенности</figcaption>
+                  <pre><code class="language-css">.theme-dark .button {
+  color: white;
+}</code></pre>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="title" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="selector" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="nested" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="after" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="after-nested" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="parent" aria-hidden="true"></div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">

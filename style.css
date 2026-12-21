@@ -851,6 +851,206 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   }
 }
 
+#nesting-css {
+  timeline-scope: --nesting-selector, --nesting-nested, --nesting-after, --nesting-after-nested, --nesting-parent;
+}
+
+#nesting-preprocessors, #nesting-css {
+  --nesting-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+#nesting-css [data-slide-stop="selector"] { view-timeline: --nesting-selector block; }
+#nesting-css [data-slide-stop="nested"] { view-timeline: --nesting-nested block; }
+#nesting-css [data-slide-stop="after"] { view-timeline: --nesting-after block; }
+#nesting-css [data-slide-stop="after-nested"] { view-timeline: --nesting-after-nested block; }
+#nesting-css [data-slide-stop="parent"] { view-timeline: --nesting-parent block; }
+
+.layout-nesting-intro {
+  justify-items: center;
+  animation: nesting-intro-exit auto linear both;
+  animation-timeline: --slide;
+  animation-range: exit;
+}
+
+.nesting-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .35em;
+  font-size: min(17cqw, 35cqh);
+  font-weight: 750;
+  letter-spacing: 0;
+  animation-name: nesting-in;
+  animation-range: entry 10% entry 90%;
+}
+
+.nesting-tools span { position: relative; }
+
+.nesting-tools span::after {
+  content: "";
+  position: absolute;
+  inset: 52% -.035em auto;
+  block-size: .07em;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: nesting-strike auto var(--nesting-ease) both;
+  animation-timeline: --slide;
+  animation-range: exit 0% exit 22%;
+}
+
+@keyframes nesting-strike {
+  from { transform: scaleX(0); opacity: 0; }
+  4%, to { opacity: 1; }
+  to { transform: scaleX(1); }
+}
+
+@keyframes nesting-intro-exit {
+  from { transform: none; }
+  24%, to { transform: translateY(calc(.24 * var(--screen))); }
+  from, 48% { opacity: 1; }
+  70%, to { opacity: 0; }
+}
+
+.layout-nesting { --nesting-gap: min(3.5cqw, 3.2cqh); }
+
+.nesting-display, .nesting-lesson, .nesting-comparison { grid-area: 1 / 1; }
+
+.nesting-display {
+  place-self: center;
+  color: var(--accent);
+  font-size: min(33cqw, 52cqh);
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -.075em;
+  animation: nesting-out auto var(--nesting-ease) both;
+  animation-timeline: --nesting-selector;
+  animation-range: entry 10% entry 55%;
+}
+
+.nesting-lesson {
+  display: grid;
+  gap: var(--nesting-gap);
+  min-inline-size: 0;
+  animation: nesting-in auto var(--nesting-ease) both;
+  animation-timeline: --nesting-selector;
+  animation-range: entry 45% entry 95%;
+}
+
+.nesting-examples { display: grid; }
+
+.nesting-comparison {
+  display: grid;
+  align-self: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nesting-gap);
+  min-inline-size: 0;
+}
+
+.nesting-comparison--button {
+  animation: nesting-out auto var(--nesting-ease) both;
+  animation-timeline: --nesting-parent;
+  animation-range: entry 10% entry 55%;
+}
+
+.nesting-comparison--parent {
+  animation: nesting-in auto var(--nesting-ease) both;
+  animation-timeline: --nesting-parent;
+  animation-range: entry 45% entry 95%;
+}
+
+.nesting-code {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+
+.nesting-code figcaption {
+  color: var(--muted);
+  font-size: clamp(.75rem, 1.5cqw, 1.25rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.layout-nesting .nesting-code pre {
+  padding: .8em .75em;
+  font-size: min(3.2cqw, 5cqh);
+  line-height: 1.3;
+}
+
+.nesting-code .token.function { color: #a5e0d1; }
+.nesting-ampersand { color: #ffcf8a; }
+
+.nesting-code--nested figcaption, .nesting-added {
+  animation: nesting-in auto var(--nesting-ease) both;
+  animation-timeline: --nesting-nested;
+  animation-range: entry 40% entry 82%;
+}
+
+.nesting-move {
+  display: inline-block;
+  animation: nesting-indent auto var(--nesting-ease) both;
+  animation-timeline: --nesting-nested;
+  animation-range: entry 10% entry 78%;
+}
+
+.nesting-move--selector { --nesting-indent: 4ch; }
+.nesting-move--body { --nesting-indent: -2ch; }
+
+.nesting-after, .nesting-after-ampersand {
+  animation: nesting-in auto var(--nesting-ease) both;
+}
+
+.nesting-after {
+  animation-timeline: --nesting-after;
+  animation-range: entry 25% entry 90%;
+}
+
+.nesting-after-ampersand {
+  animation-timeline: --nesting-after-nested;
+  animation-range: entry 40% entry 82%;
+}
+
+.nesting-after .nesting-move, .nesting-move--close { animation-timeline: --nesting-after-nested; }
+.nesting-after .nesting-move { --nesting-start-line: 1lh; }
+.nesting-move--close { --nesting-start-line: -4lh; }
+
+.nesting-after .nesting-move--selector { position: relative; }
+
+.nesting-after .nesting-move--selector::before {
+  content: ".button" / "";
+  position: absolute;
+  inset-inline-end: 100%;
+  animation: nesting-out auto var(--nesting-ease) both;
+  animation-timeline: --nesting-after-nested;
+  animation-range: entry 0% entry 20%;
+}
+
+/* Inactive examples stay in the grid to keep the code aligned between stops. */
+#nesting-css[data-phase="title"] .nesting-lesson,
+#nesting-css:not([data-phase="parent"]) .nesting-comparison--parent,
+#nesting-css[data-phase="parent"] .nesting-comparison--button,
+#nesting-css[data-phase="selector"] :is(.nesting-code--nested figcaption, .nesting-added),
+#nesting-css:is([data-phase="selector"], [data-phase="nested"]) .nesting-after,
+#nesting-css[data-phase="after"] .nesting-after-ampersand {
+  interactivity: inert;
+}
+
+@keyframes nesting-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nesting-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes nesting-indent {
+  from { transform: translate(var(--nesting-indent, 0), var(--nesting-start-line, -1lh)); }
+  to { transform: none; }
+}
+
 @media (orientation: portrait) {
   .has-signature { font-size: 5.45cqw; }
   .has-syntax-note { font-size: 5.3cqw; }
@@ -861,6 +1061,10 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   .has-demo__columns { grid-template-columns: 1fr; gap: .85rem; }
   .layout-has .has-demo pre { font-size: min(5cqw, 3.5cqh); }
   .has-preview { font-size: min(5.6cqw, 3.9cqh); }
+
+  .nesting-tools { flex-direction: column; font-size: min(28cqw, 23cqh); }
+  .nesting-comparison { grid-template-columns: minmax(0, 1fr); }
+  .layout-nesting .nesting-code pre { font-size: min(5cqw, 3.8cqh); }
 }
 
 @media (max-width: 640px), (max-height: 450px) {
@@ -895,10 +1099,20 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   .build-command { gap: .75em; font-size: clamp(.8rem, 2.9cqw, 1.3rem); }
 }
 
+@media (orientation: portrait) and (max-height: 35rem) {
+  .layout-nesting .nesting-code pre {
+    padding-block: .6em;
+    font-size: min(5cqw, 2.7cqh);
+    line-height: 1.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slides { scroll-behavior: auto; }
   .wallpaper__layer { animation-timing-function: step-end; }
   .reveal, .stagger > * { animation: none; }
   .layout-baseline { --phase-duration: 0s; }
   #has { --has-duration: 0s; }
+  #nesting-preprocessors, #nesting-css { --nesting-ease: step-end; }
+  .layout-nesting-intro { animation: none; }
 }

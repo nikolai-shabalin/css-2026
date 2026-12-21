@@ -1,6 +1,6 @@
-1. :has()
-2. Nesting
-3. :state
+1. [x] :has()
+2. [x] Nesting
+3. [-] :state
 
 4. Avif
 5. Image set
