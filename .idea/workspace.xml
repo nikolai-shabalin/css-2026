@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="55310626-2632-45b3-85f8-2f5ce71f66fb" name="Changes" comment="Добавляет сборку">
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/properties-list.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/presention-css-2026.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/cover.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/script.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vite.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/vite.config.mjs" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;nikolai-shabalin&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/nikolai-shabalin/css-2026.git&quot;,
+    &quot;accountId&quot;: &quot;bc2bb00a-c654-47bc-aa0a-ad8f3dadadc8&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000047556431864" />
+      <entry key="MS500" value="1.136597217387619" />
+      <entry key="S2" value="1.6079396415915483" />
+      <entry key="S5" value="1.8194909941881918" />
+      <entry key="S10" value="1.9052574187424214" />
+      <entry key="S30" value="1.9673657290597593" />
+      <entry key="S60" value="1.9835475225223131" />
+      <entry key="M2" value="1.991740008687486" />
+      <entry key="M5" value="2.0109047625624754" />
+      <entry key="M10" value="2.488595434154231" />
+      <entry key="M15" value="3.5966929676960406" />
+      <entry key="M30" value="7.209849188634339" />
+      <entry key="H1" value="11.410702927595699" />
+      <entry key="H2" value="14.68812280331308" />
+      <entry key="H4" value="19.222058325559495" />
+      <entry key="D1" value="129.41413379130162" />
+      <entry key="W1" value="233.05194744355504" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9593069795814819" />
+      <entry key="MS500" value="1.1255028180416213" />
+      <entry key="S2" value="1.6027101239407224" />
+      <entry key="S5" value="1.8169572503291225" />
+      <entry key="S10" value="1.9039008910932445" />
+      <entry key="S30" value="1.966891903908441" />
+      <entry key="S60" value="1.9833077891747046" />
+      <entry key="M2" value="1.9916194279342596" />
+      <entry key="M5" value="2.0108560431598987" />
+      <entry key="M10" value="2.4885660540842034" />
+      <entry key="M15" value="3.5966657906232897" />
+      <entry key="M30" value="7.209823399945656" />
+      <entry key="H1" value="11.410683003837446" />
+      <entry key="H2" value="14.688109863945943" />
+      <entry key="H4" value="19.222047297540936" />
+      <entry key="D1" value="129.41411756552745" />
+      <entry key="W1" value="233.05194343478422" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MhBTbl97nJFy7mSNKBQix7ska8" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/Users/expa/Projects/presention-css-2026",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.dev.executor": "Run",
+    "settings.editor.selected.configurable": "http.proxy"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.dev" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.9005.87" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="55310626-2632-45b3-85f8-2f5ce71f66fb" name="Changes" comment="" />
+      <created>1795792927295</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795792927295</updated>
+      <workItem from="1795792928295" duration="2129000" />
+      <workItem from="1795796640554" duration="1262000" />
+      <workItem from="1795801237443" duration="612000" />
+      <workItem from="1795876953689" duration="30000" />
+      <workItem from="1795876992144" duration="5000" />
+      <workItem from="1795884055522" duration="1353000" />
+      <workItem from="1796457050995" duration="8367000" />
+      <workItem from="1796551545800" duration="1000" />
+      <workItem from="1796551879050" duration="26000" />
+      <workItem from="1796552140917" duration="37000" />
+      <workItem from="1796553036497" duration="732000" />
+      <workItem from="1796559619394" duration="1976000" />
+      <workItem from="1797853718616" duration="1917000" />
+    </task>
+    <task id="LOCAL-00001" summary="Добавляет сш">
+      <option name="closed" value="true" />
+      <created>1796457529653</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796457529653</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Переделывает некоторые слайды">
+      <option name="closed" value="true" />
+      <created>1796551237025</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796551237025</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Добавляет сборку">
+      <option name="closed" value="true" />
+      <created>1796559627130</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796559627130</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Добавляет сш" />
+    <MESSAGE value="Переделывает некоторые слайды" />
+    <MESSAGE value="Добавляет сборку" />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавляет сборку" />
+  </component>
+</project>
