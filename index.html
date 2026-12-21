@@ -14,6 +14,10 @@
     <span class="wallpaper__layer wallpaper__layer--scroll"></span>
     <span class="wallpaper__layer wallpaper__layer--build"></span>
   </div>
+  <div class="presentation-controls" role="group" aria-label="Управление презентацией">
+    <button type="button" id="open-slide-contents" aria-haspopup="dialog" aria-controls="slide-contents">Оглавление</button>
+    <button type="button" id="toggle-fullscreen" aria-pressed="false" hidden>Полный экран</button>
+  </div>
   <main class="slides" aria-label="Презентация CSS 2026">
     <section class="slide" id="cover" aria-labelledby="cover-title">
       <div class="slide__canvas layout-cover">
@@ -24,82 +28,111 @@
       </div>
     </section>
 
-    <!-- Для слайда с фазами каждому состоянию соответствует одна точка привязки. -->
-    <section class="slide slide--sequence" id="baseline" data-phase="limited" aria-labelledby="baseline-title">
+    <section class="slide slide--sequence" id="has" data-phase="title" aria-label="Псевдокласс :has()">
       <div class="slide__stage">
-        <div class="slide__canvas layout-baseline">
-          <header class="reveal">
-            <p class="eyebrow">Baseline · <code>:has()</code></p>
-            <h2 id="baseline-title">Когда поддержка становится широкой?</h2>
-          </header>
-          <ol class="baseline-phases reveal">
-            <li class="baseline-phase baseline-phase--limited">
-              <strong lang="en">Limited availability</strong>
-              <p>Поддержка появилась в части основных браузеров.</p>
-            </li>
-            <li class="baseline-phase baseline-phase--new">
-              <strong lang="en">Newly available</strong>
-              <p>Функция заработала во всех основных браузерах.</p>
-            </li>
-            <li class="baseline-phase baseline-phase--wide">
-              <strong lang="en">Widely available</strong>
-              <p>С этого момента прошло 30 месяцев.</p>
-            </li>
-          </ol>
-          <figure class="baseline-ruler reveal" aria-label="Этапы поддержки :has()">
-            <div class="baseline-ruler__rail" aria-hidden="true">
-              <div class="baseline-ruler__fill"></div>
-              <div class="baseline-ruler__cursor"></div>
+        <div class="slide__canvas layout-has reveal">
+          <div class="has-screen has-intro">
+            <h2 class="has-signature"><code><span class="has-syntax-part has-signature__subject">E</span><span class="has-signature__open">:has(</span><span class="has-syntax-part has-signature__argument">relative-selector-list</span><span class="has-signature__close">)</span></code></h2>
+            <p class="has-syntax-part has-syntax-note">Выбираем <code>E</code>, если от него выполняется<br class="has-syntax-break"> хотя бы один селектор из списка.</p>
+          </div>
+
+          <article class="has-screen has-demo has-stepper" aria-labelledby="has-stepper-title">
+            <header>
+              <h2 id="has-stepper-title">Степпер</h2>
+              <div class="has-notes">
+                <p class="has-note has-note--step-elements">Выбираем все шаги.</p>
+                <p class="has-note has-note--step-relation"><code>~</code> ищет шаг дальше в том же списке.</p>
+                <p class="has-note has-note--step-current">Дальше по списку должен быть текущий шаг.</p>
+                <p class="has-note has-note--step-style">Пройденные шаги становятся зелёными.</p>
+                <p class="has-note has-note--step-next">Меняем текущий шаг, и подсветка обновляется.</p>
+              </div>
+            </header>
+            <div class="has-demo__columns">
+              <pre aria-label="CSS для степпера"><code class="language-css"><span class="token selector">.step</span><span class="has-fragment has-step-relative"><span class="token function">:has</span><span class="token punctuation">(</span>
+  <span class="token operator">~</span> <span class="token selector">.step</span><span class="has-fragment has-step-attribute"><span class="token punctuation">[</span><span class="token attr-name">aria-current</span><span class="token operator">=</span><span class="token string">"step"</span><span class="token punctuation">]</span></span>
+<span class="token punctuation">)</span></span><span class="has-fragment has-step-declaration"> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> green<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></span></code></pre>
+              <figure class="has-preview" aria-label="Степпер оформления заказа">
+                <ol class="has-steps" data-demo-current="step">
+                  <li class="step">Корзина</li>
+                  <li class="step">Доставка</li>
+                  <li class="step" id="has-step-payment" aria-current="step">Оплата <span class="has-current" aria-hidden="true">Текущий</span></li>
+                  <li class="step" id="has-step-review">Проверка <span class="has-current" aria-hidden="true">Текущий</span></li>
+                </ol>
+              </figure>
             </div>
-            <figcaption>
-              <span>До декабря 2023</span>
-              <time datetime="2023-12">Декабрь 2023</time>
-              <time datetime="2026-06">Июнь 2026</time>
-            </figcaption>
-          </figure>
+          </article>
+
+          <article class="has-screen has-demo has-tree" aria-labelledby="has-tree-title">
+            <header>
+              <h2 id="has-tree-title">Дерево навигации</h2>
+              <div class="has-notes">
+                <p class="has-note has-note--tree-elements">У каждой папки есть класс <code>.tree-item</code>.</p>
+                <p class="has-note has-note--tree-current">Оставляем ветки, внутри которых есть текущая страница.</p>
+                <p class="has-note has-note--tree-label"><code>&gt;</code> выбирает заголовок каждой найденной ветки.</p>
+                <p class="has-note has-note--tree-color">Окрашиваем заголовки по пути к странице.</p>
+                <p class="has-note has-note--tree-weight">Делаем заголовки полужирными.</p>
+                <p class="has-note has-note--tree-next">Выбираем другую страницу, и подсветка переходит на её ветку.</p>
+              </div>
+            </header>
+            <div class="has-demo__columns">
+              <pre aria-label="CSS для дерева"><code class="language-css"><span class="token selector">.tree-item</span><span class="has-fragment has-tree-relative"><span class="token function">:has</span><span class="token punctuation">(
+  [</span><span class="token attr-name">aria-current</span><span class="token operator">=</span><span class="token string">"page"</span><span class="token punctuation">]
+)</span></span><span class="has-fragment has-tree-child"> <span class="token operator">&gt;</span> <span class="token selector">.tree-label</span></span><span class="has-fragment has-tree-color"> <span class="token punctuation">{</span>
+  <span class="token property">color</span><span class="token punctuation">:</span> royalblue<span class="token punctuation">;</span></span><span class="has-fragment has-tree-weight">
+  <span class="token property">font-weight</span><span class="token punctuation">:</span> 600<span class="token punctuation">;</span></span>
+<span class="has-fragment has-tree-brace token punctuation">}</span></code></pre>
+              <figure class="has-preview" aria-label="Дерево страниц проекта">
+                <ul class="has-branches" data-demo-current="page">
+                  <li class="tree-item">
+                    <span class="tree-label"><span class="tree-icon" aria-hidden="true"></span>Проекты</span>
+                    <ul>
+                      <li class="tree-item">
+                        <span class="tree-label"><span class="tree-icon" aria-hidden="true"></span>Сайт</span>
+                        <ul>
+                          <li class="tree-page" id="has-tree-home" aria-current="page"><span class="tree-icon" aria-hidden="true"></span>Главная <span class="has-current" aria-hidden="true">Текущая</span></li>
+                        </ul>
+                      </li>
+                      <li class="tree-item">
+                        <span class="tree-label"><span class="tree-icon" aria-hidden="true"></span>Магазин</span>
+                        <ul>
+                          <li class="tree-page" id="has-tree-catalog"><span class="tree-icon" aria-hidden="true"></span>Каталог <span class="has-current" aria-hidden="true">Текущая</span></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </figure>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="slide__stop" data-slide-stop="limited" aria-hidden="true"></div>
-      <div class="slide__stop" data-slide-stop="new" aria-hidden="true"></div>
-      <div class="slide__stop" data-slide-stop="wide" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="title" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="syntax" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="step-elements" data-example-current="has-step-payment" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="step-relation" data-example-current="has-step-payment" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="step-current" data-example-current="has-step-payment" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="step-style" data-example-current="has-step-payment" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="step-next" data-example-current="has-step-review" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-elements" data-example-current="has-tree-home" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-current" data-example-current="has-tree-home" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-label" data-example-current="has-tree-home" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-color" data-example-current="has-tree-home" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-weight" data-example-current="has-tree-home" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="tree-next" data-example-current="has-tree-catalog" aria-hidden="true"></div>
     </section>
 
-    <section class="slide" id="scroll" aria-labelledby="scroll-title">
-      <div class="slide__canvas layout-code">
-        <header class="reveal">
-          <p class="eyebrow">Scroll-driven animations</p>
-          <h2 id="scroll-title">Скролл задаёт ход анимации.</h2>
-        </header>
-        <div class="code-examples stagger">
-          <pre aria-label="Разметка слайда"><code class="language-html">&lt;main class="slides"&gt;
-  &lt;section&gt;Слайд&lt;/section&gt;
-&lt;/main&gt;</code></pre>
-          <pre aria-label="CSS появления слайда"><code class="language-css">.slides &gt; section {
-  view-timeline: --slide block;
-}
-
-.reveal {
-  animation: reveal linear both;
-  animation-timeline: --slide;
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" id="build" aria-labelledby="build-title">
-      <div class="slide__canvas layout-closing">
-        <header class="reveal">
-          <p class="eyebrow">Сборка Vite</p>
-          <h2 id="build-title">Вся презентация<br>в одном файле.</h2>
-        </header>
-        <div class="build-command reveal">
-          <kbd>npm run build</kbd>
-          <span aria-hidden="true">→</span>
-          <code>dist/index.html</code>
-        </div>
-      </div>
-    </section>
   </main>
   <div class="progress" aria-hidden="true"></div>
+  <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">
+    <header class="slide-contents__header">
+      <h2 id="slide-contents-title">Оглавление</h2>
+      <form method="dialog">
+        <button type="submit">Закрыть</button>
+      </form>
+    </header>
+    <ol class="slide-contents__list"></ol>
+  </dialog>
 </body>
 </html>

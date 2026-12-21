@@ -4,18 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="55310626-2632-45b3-85f8-2f5ce71f66fb" name="Changes" comment="Добавляет сборку">
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/properties-list.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/presention-css-2026.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/cover.png" beforeDir="false" />
+    <list default="true" id="55310626-2632-45b3-85f8-2f5ce71f66fb" name="Changes" comment="Добавляет первый слайд">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/script.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/vite.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/vite.config.mjs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,23 +38,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000047556431864" />
-      <entry key="MS500" value="1.136597217387619" />
-      <entry key="S2" value="1.6079396415915483" />
-      <entry key="S5" value="1.8194909941881918" />
-      <entry key="S10" value="1.9052574187424214" />
-      <entry key="S30" value="1.9673657290597593" />
-      <entry key="S60" value="1.9835475225223131" />
-      <entry key="M2" value="1.991740008687486" />
-      <entry key="M5" value="2.0109047625624754" />
-      <entry key="M10" value="2.488595434154231" />
-      <entry key="M15" value="3.5966929676960406" />
-      <entry key="M30" value="7.209849188634339" />
-      <entry key="H1" value="11.410702927595699" />
-      <entry key="H2" value="14.68812280331308" />
-      <entry key="H4" value="19.222058325559495" />
-      <entry key="D1" value="129.41413379130162" />
-      <entry key="W1" value="233.05194744355504" />
+      <entry key="MS100" value="1.4660993448578492" />
+      <entry key="MS500" value="2.51752796020472" />
+      <entry key="S2" value="5.360200919376065" />
+      <entry key="S5" value="8.408651684089127" />
+      <entry key="S10" value="11.69201045379921" />
+      <entry key="S30" value="16.686224537568126" />
+      <entry key="S60" value="18.848495799202585" />
+      <entry key="M2" value="20.43287648439949" />
+      <entry key="M5" value="21.796639917890964" />
+      <entry key="M10" value="22.7502634913372" />
+      <entry key="M15" value="23.946127874606393" />
+      <entry key="M30" value="27.62833368817009" />
+      <entry key="H1" value="31.96906155480217" />
+      <entry key="H2" value="35.407892478719106" />
+      <entry key="H4" value="40.04132882817669" />
+      <entry key="D1" value="150.22113153618895" />
+      <entry key="W1" value="254.0024740226543" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -83,23 +76,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9593069795814819" />
-      <entry key="MS500" value="1.1255028180416213" />
-      <entry key="S2" value="1.6027101239407224" />
-      <entry key="S5" value="1.8169572503291225" />
-      <entry key="S10" value="1.9039008910932445" />
-      <entry key="S30" value="1.966891903908441" />
-      <entry key="S60" value="1.9833077891747046" />
-      <entry key="M2" value="1.9916194279342596" />
-      <entry key="M5" value="2.0108560431598987" />
-      <entry key="M10" value="2.4885660540842034" />
-      <entry key="M15" value="3.5966657906232897" />
-      <entry key="M30" value="7.209823399945656" />
-      <entry key="H1" value="11.410683003837446" />
-      <entry key="H2" value="14.688109863945943" />
-      <entry key="H4" value="19.222047297540936" />
-      <entry key="D1" value="129.41411756552745" />
-      <entry key="W1" value="233.05194343478422" />
+      <entry key="MS100" value="1.4358862629621378" />
+      <entry key="MS500" value="2.505945347288721" />
+      <entry key="S2" value="5.352832884049155" />
+      <entry key="S5" value="8.403671969634031" />
+      <entry key="S10" value="11.688487747156897" />
+      <entry key="S30" value="16.68454355694268" />
+      <entry key="S60" value="18.847533412975856" />
+      <entry key="M2" value="20.432340046599744" />
+      <entry key="M5" value="21.79640290909459" />
+      <entry key="M10" value="22.750135898236106" />
+      <entry key="M15" value="23.946034779504746" />
+      <entry key="M30" value="27.628274766802264" />
+      <entry key="H1" value="31.969024840180385" />
+      <entry key="H2" value="35.407871015231635" />
+      <entry key="H4" value="40.041313519481115" />
+      <entry key="D1" value="150.22111460439498" />
+      <entry key="W1" value="254.0024699104383" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -179,7 +172,7 @@
       <workItem from="1796552140917" duration="37000" />
       <workItem from="1796553036497" duration="732000" />
       <workItem from="1796559619394" duration="1976000" />
-      <workItem from="1797853718616" duration="1917000" />
+      <workItem from="1797853718616" duration="2959000" />
     </task>
     <task id="LOCAL-00001" summary="Добавляет сш">
       <option name="closed" value="true" />
@@ -205,7 +198,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796559627130</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Добавляет первый слайд">
+      <option name="closed" value="true" />
+      <created>1797857919350</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1797857919350</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Добавляет первый слайд">
+      <option name="closed" value="true" />
+      <created>1797857923364</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1797857923364</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,6 +224,7 @@
     <MESSAGE value="Добавляет сш" />
     <MESSAGE value="Переделывает некоторые слайды" />
     <MESSAGE value="Добавляет сборку" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавляет сборку" />
+    <MESSAGE value="Добавляет первый слайд" />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавляет первый слайд" />
   </component>
 </project>

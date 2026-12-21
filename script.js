@@ -1,13 +1,60 @@
 const deck = document.querySelector('.slides');
-const stops = [...deck.querySelectorAll(':scope > section')].flatMap(slide => {
+const slides = [...deck.querySelectorAll(':scope > section')];
+const slideStops = slides.map(slide => {
   const phases = [...slide.querySelectorAll(':scope > [data-slide-stop]')];
   return phases.length ? phases : [slide];
 });
+const stops = slideStops.flat();
 const stopIndices = new Map(stops.map((stop, index) => [stop, index]));
 
+const contents = document.querySelector('#slide-contents');
+const contentsList = contents.querySelector('ol');
+const contentsButtons = slides.map((slide, index) => {
+  const item = document.createElement('li');
+  const button = document.createElement('button');
+  const heading = document.getElementById(slide.getAttribute('aria-labelledby')) ?? slide.querySelector('h1, h2');
+
+  button.type = 'button';
+  button.textContent = slide.getAttribute('aria-label') || heading?.textContent.trim() || `Слайд ${index + 1}`;
+  button.addEventListener('click', () => {
+    contents.close();
+    goToSlide(index);
+  });
+  item.append(button);
+  contentsList.append(item);
+  return button;
+});
+
+const useFragment = location.protocol === 'file:';
+
 let current = 0;
+let currentSlideIndex = -1;
 let navigating = false;
 const queuedSteps = [];
+
+function slideParams(url) {
+  // У локального файла History API разрешает менять только фрагмент URL.
+  return useFragment ? new URLSearchParams(url.hash.slice(1)) : url.searchParams;
+}
+
+function updateSlideAddress(index) {
+  const url = new URL(location.href);
+  const params = slideParams(url);
+  const number = String(index + 1);
+  if (params.get('currentSlide') === number) return;
+
+  params.set('currentSlide', number);
+  if (useFragment) url.hash = params.toString();
+  history.replaceState(history.state, '', url);
+}
+
+function goToSlide(index) {
+  const firstStop = slideStops[index][0];
+  queuedSteps.length = 0;
+  navigating = false;
+  firstStop.scrollIntoView({ block: 'start', inline: 'nearest', container: 'nearest', behavior: 'instant' });
+  activateStop(firstStop);
+}
 
 function goToNextStop() {
   while (!navigating && queuedSteps.length) {
@@ -24,15 +71,36 @@ function step(direction) {
   goToNextStop();
 }
 
-deck.addEventListener('scrollsnapchange', event => {
-  const stop = event.snapTargetBlock;
+function activateStop(stop) {
   const index = stopIndices.get(stop);
   if (index === undefined) return;
 
   current = index;
+  const slideIndex = slides.indexOf(stop.closest('section'));
+  if (slideIndex !== currentSlideIndex) {
+    contentsButtons[currentSlideIndex]?.removeAttribute('aria-current');
+    currentSlideIndex = slideIndex;
+    contentsButtons[slideIndex].setAttribute('aria-current', 'location');
+    updateSlideAddress(slideIndex);
+  }
+
   if (stop.hasAttribute('data-slide-stop')) {
     stop.parentElement.dataset.phase = stop.dataset.slideStop;
+
+    if (stop.dataset.exampleCurrent) {
+      const item = document.getElementById(stop.dataset.exampleCurrent);
+      const demo = item.closest('[data-demo-current]');
+      const previous = demo.querySelector('[aria-current]');
+      if (previous !== item) {
+        previous?.removeAttribute('aria-current');
+        item.setAttribute('aria-current', demo.dataset.demoCurrent);
+      }
+    }
   }
+}
+
+deck.addEventListener('scrollsnapchange', event => {
+  if (currentSlideIndex !== -1) activateStop(event.snapTargetBlock);
 });
 
 deck.addEventListener('scrollend', () => {
@@ -76,7 +144,7 @@ const directions = new Map([
 ]);
 
 document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (contents.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   const target = event.target;
   if (target.isContentEditable || target.closest('input, textarea, select, video, audio')) return;
 
@@ -113,3 +181,43 @@ deck.addEventListener('wheel', event => {
     step(Math.sign(wheelDistance));
   }
 }, { passive: false });
+
+document.querySelector('#open-slide-contents').addEventListener('click', () => {
+  queuedSteps.length = 0;
+  contents.showModal();
+  contentsButtons[currentSlideIndex]?.focus();
+});
+
+const fullscreenButton = document.querySelector('#toggle-fullscreen');
+fullscreenButton.hidden = !document.fullscreenEnabled;
+
+fullscreenButton.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+  } catch (error) {
+    console.warn('Не удалось переключить полноэкранный режим', error);
+  }
+});
+
+document.addEventListener('fullscreenchange', () => {
+  fullscreenButton.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+});
+
+history.scrollRestoration = 'manual';
+const initialUrl = new URL(location.href);
+const initialNumber = Number(slideParams(initialUrl).get('currentSlide') ?? initialUrl.searchParams.get('currentSlide'));
+const initialIndex = Number.isInteger(initialNumber) && initialNumber >= 1 && initialNumber <= slides.length
+  ? initialNumber - 1
+  : 0;
+
+// Восстанавливаем слайд после начальной привязки и перехода браузера к якорю.
+const restoreSlide = () => requestAnimationFrame(() => goToSlide(initialIndex));
+if (document.readyState === 'complete') {
+  restoreSlide();
+} else {
+  window.addEventListener('pageshow', restoreSlide, { once: true });
+}
