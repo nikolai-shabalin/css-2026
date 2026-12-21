@@ -264,6 +264,43 @@
       </div>
     </section>
 
+    <section class="slide" id="preload-responsive-images" aria-labelledby="preload-responsive-images-title">
+      <div class="slide__canvas layout-preload-intro">
+        <h2 class="reveal" id="preload-responsive-images-title" lang="en"><span>Preload</span> responsive images</h2>
+      </div>
+    </section>
+
+    <section class="slide" id="preload-hero" aria-label="Hero-блок сайта">
+      <div class="slide__canvas layout-preload-hero reveal">
+        <article class="preload-hero" aria-labelledby="preload-hero-title">
+          <header class="preload-hero__header">Горные маршруты</header>
+          <div class="preload-hero__body">
+            <h2 id="preload-hero-title">Выше облаков</h2>
+            <figure class="preload-hero__image">
+              <figcaption>
+                <span class="preload-hero__wide-label">Десктоп · <code>1280w</code></span>
+                <span class="preload-hero__compact-label">Мобильный · <code>640w</code></span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="preload-image-srcset" aria-labelledby="preload-image-srcset-title">
+      <div class="slide__canvas layout-image-example layout-preload-srcset">
+        <header class="reveal">
+        </header>
+        <pre class="reveal"><code class="language-html">&lt;head&gt;
+  &lt;link rel="preload" as="image"
+    imagesrcset="hero-640.avif 640w,
+                 hero-1280.avif 1280w"
+    imagesizes="(width &lt;= 640px) 100vw,
+                50vw"&gt;
+&lt;/head&gt;</code></pre>
+      </div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">
