@@ -196,16 +196,6 @@
       </div>
     </section>
 
-    <section class="slide" id="picture" aria-label="&lt;picture&gt;">
-      <div class="slide__canvas layout-picture">
-        <pre class="reveal"><code class="language-html">&lt;picture&gt;
-  &lt;source type="image/avif" srcset="photo.avif" width="1200" height="800"&gt;
-  &lt;source type="image/webp" srcset="photo.webp" width="1200" height="800"&gt;
-  &lt;img src="photo.jpg" width="1200" height="800" alt="Горы на рассвете"&gt;
-&lt;/picture&gt;</code></pre>
-      </div>
-    </section>
-
     <section class="slide" id="image-sizes" aria-label="Сколько весит файл?">
       <div class="slide__canvas layout-image-sizes">
         <!-- Средние по 12 изображениям из https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/ -->
@@ -226,6 +216,51 @@
     <section class="slide" id="web-formats" aria-labelledby="web-formats-title">
       <div class="slide__canvas layout-closing layout-web-formats">
         <h2 class="reveal" id="web-formats-title">веб-форматы - <span>для веба</span></h2>
+      </div>
+    </section>
+
+    <section class="slide" id="picture" aria-label="&lt;picture&gt;">
+      <div class="slide__canvas layout-image-example">
+        <pre class="reveal"><code class="language-html">&lt;picture&gt;
+  &lt;source srcset="photo.avif" type="image/avif"&gt;
+  &lt;source srcset="photo.webp" type="image/webp"&gt;
+  &lt;img src="photo.jpg" alt="Горы на рассвете"
+       width="1200" height="800"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="slide" id="image-set" aria-labelledby="image-set-title">
+      <div class="slide__canvas layout-image-set">
+        <h2 class="reveal" id="image-set-title"><code>image-set()</code></h2>
+      </div>
+    </section>
+
+    <section class="slide" id="picture-for-css" aria-labelledby="picture-for-css-title">
+      <div class="slide__canvas layout-picture-for-css">
+        <h2 class="reveal" id="picture-for-css-title"><code>&lt;picture&gt;</code> для CSS</h2>
+      </div>
+    </section>
+
+    <section class="slide" id="image-set-example" aria-label="Пример image-set() с AVIF и WebP">
+      <div class="slide__canvas layout-image-example">
+        <pre class="reveal"><code class="language-css">.hero {
+  background-image: image-set(
+    "photo.avif" type("image/avif"),
+    "photo.webp" type("image/webp")
+  );
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="slide" id="image-set-density" aria-label="AVIF и WebP в 1x и 2x через image-set()">
+      <div class="slide__canvas layout-image-example">
+        <pre class="reveal"><code class="language-css">.hero {
+  background-image: image-set(
+    "photo.avif" 1x type("image/avif"),
+    "photo@2x.avif" 2x type("image/avif")
+  );
+}</code></pre>
       </div>
     </section>
 

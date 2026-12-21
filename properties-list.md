@@ -3,9 +3,9 @@
 3. [-] :state
 
 4. [x] Avif
-5. Image set
-6. Lazy loading images
-7. Preload responsive images
+5. [x] Image set
+6. Preload responsive images
+7. Lazy loading images
 
 8. Two value display property
 9. Align content in block layout

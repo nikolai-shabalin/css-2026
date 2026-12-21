@@ -1059,11 +1059,6 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   letter-spacing: -.045em;
 }
 
-.slide__canvas.layout-picture pre {
-  font-size: min(2.05cqw, 2rem);
-  line-height: 1.35;
-}
-
 .layout-image-sizes {
   grid-template-columns: minmax(0, 66rem);
   justify-content: center;
@@ -1099,6 +1094,37 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   display: block;
   color: var(--accent);
 }
+
+.layout-image-set {
+  color: var(--accent);
+  text-align: center;
+}
+
+.layout-image-set h2 { font-size: min(14cqw, 31cqh, 11rem); }
+
+.layout-picture-for-css h2 {
+  font-size: min(12cqw, 22cqh, 10rem);
+  line-height: 1.02;
+}
+
+.layout-picture-for-css code {
+  display: block;
+  color: var(--accent);
+}
+
+.layout-image-example {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slide__canvas.layout-image-example pre {
+  padding: .8em;
+  font-size: clamp(.6875rem, min(3.25cqw, 7.2cqh), 3.5rem);
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.layout-image-example .token.function { color: #ffcf8a; }
 
 @media (orientation: portrait) {
   .has-signature { font-size: 5.45cqw; }
