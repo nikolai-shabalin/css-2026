@@ -1051,6 +1051,55 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   to { transform: none; }
 }
 
+.layout-avif { text-align: center; }
+
+.layout-avif h2 {
+  color: var(--accent);
+  font-size: min(32cqw, 52cqh);
+  letter-spacing: -.045em;
+}
+
+.slide__canvas.layout-picture pre {
+  font-size: min(2.05cqw, 2rem);
+  line-height: 1.35;
+}
+
+.layout-image-sizes {
+  grid-template-columns: minmax(0, 66rem);
+  justify-content: center;
+}
+
+.layout-image-sizes table {
+  inline-size: 100%;
+  font-size: clamp(.95rem, min(5.2cqw, 9cqh), 3.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.layout-image-sizes thead {
+  color: var(--muted);
+  font-size: max(.75rem, .55em);
+}
+
+.layout-image-sizes :is(th, td) { padding: .35em .6em; }
+.layout-image-sizes tr > :last-child { text-align: end; }
+
+.image-sizes__highlight {
+  background: #c6ebc5;
+  color: #17552b;
+  font-weight: 730;
+}
+
+.layout-closing.layout-web-formats h2 {
+  font-size: min(11.5cqw, 22cqh);
+  text-align: center;
+}
+
+.layout-web-formats h2 span {
+  display: block;
+  color: var(--accent);
+}
+
 @media (orientation: portrait) {
   .has-signature { font-size: 5.45cqw; }
   .has-syntax-note { font-size: 5.3cqw; }

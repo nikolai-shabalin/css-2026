@@ -190,6 +190,45 @@
       <div class="slide__stop" data-slide-stop="parent" aria-hidden="true"></div>
     </section>
 
+    <section class="slide" id="avif" aria-labelledby="avif-title">
+      <div class="slide__canvas layout-avif">
+        <h2 class="reveal" id="avif-title">AVIF</h2>
+      </div>
+    </section>
+
+    <section class="slide" id="picture" aria-label="&lt;picture&gt;">
+      <div class="slide__canvas layout-picture">
+        <pre class="reveal"><code class="language-html">&lt;picture&gt;
+  &lt;source type="image/avif" srcset="photo.avif" width="1200" height="800"&gt;
+  &lt;source type="image/webp" srcset="photo.webp" width="1200" height="800"&gt;
+  &lt;img src="photo.jpg" width="1200" height="800" alt="Горы на рассвете"&gt;
+&lt;/picture&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="slide" id="image-sizes" aria-label="Сколько весит файл?">
+      <div class="slide__canvas layout-image-sizes">
+        <!-- Средние по 12 изображениям из https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/ -->
+        <table class="reveal" aria-label="Средний размер файла по 12 изображениям">
+          <thead>
+            <tr><th scope="col">Формат</th><th scope="col">Средний размер, КБ</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">JPG</th><td>92</td></tr>
+            <tr><th scope="row">PNG</th><td>510</td></tr>
+            <tr><th scope="row">WebP</th><td>49</td></tr>
+            <tr class="image-sizes__highlight"><th scope="row">AVIF</th><td>38</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" id="web-formats" aria-labelledby="web-formats-title">
+      <div class="slide__canvas layout-closing layout-web-formats">
+        <h2 class="reveal" id="web-formats-title">веб-форматы - <span>для веба</span></h2>
+      </div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">

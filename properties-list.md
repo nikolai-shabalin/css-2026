@@ -2,7 +2,7 @@
 2. [x] Nesting
 3. [-] :state
 
-4. Avif
+4. [x] Avif
 5. Image set
 6. Lazy loading images
 7. Preload responsive images
