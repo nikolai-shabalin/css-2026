@@ -87,6 +87,8 @@ code, kbd, pre { font-family: var(--mono); }
   font-size: .875rem;
 }
 
+:root:fullscreen .presentation-controls { display: none; }
+
 :is(.presentation-controls, .slide-contents) button {
   min-block-size: 2.5rem;
   padding: .4rem .7rem;
