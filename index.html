@@ -751,6 +751,119 @@
       <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
     </section>
 
+    <section class="slide mask-cover" id="masks" aria-labelledby="masks-title">
+      <div class="slide__canvas layout-mask-cover">
+        <h2 class="reveal" id="masks-title">Masks</h2>
+        <figure class="mask-cover__image mask-checker reveal" role="img" aria-label="Горный пейзаж постепенно растворяется справа">
+          <div class="mask-photo"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="mask-syntax" data-phase="initial" aria-label="Синтаксис mask-image">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-mask-demo layout-mask-syntax reveal">
+          <div class="mask-code">
+            <pre><code><span class="token property">mask-image</span>: <span data-example-phase="initial">none;</span><span data-example-phase="next final">linear-gradient(
+  to right, <mark>#000, transparent</mark>
+);</span></code></pre>
+          </div>
+          <div class="mask-equation">
+            <figure class="mask-equation__term">
+              <div class="mask-photo" role="img" aria-label="Оригинальная фотография гор"></div>
+              <figcaption>Фото</figcaption>
+            </figure>
+            <span class="mask-equation__sign" data-example-phase="next final" aria-hidden="true">×</span>
+            <figure class="mask-equation__term" data-example-phase="next final">
+              <div class="mask-equation__sample mask-checker" role="img" aria-label="Градиент от непрозрачного чёрного до полностью прозрачного"></div>
+              <figcaption>Маска</figcaption>
+            </figure>
+            <span class="mask-equation__sign" data-example-phase="final" aria-hidden="true">=</span>
+            <figure class="mask-equation__term mask-equation__term--result" data-example-phase="final">
+              <div class="mask-checker" role="img" aria-label="Фото плавно исчезает справа, открывая фон под ним"><div class="mask-photo"></div></div>
+              <figcaption>Результат</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="mask-problem" data-phase="initial" aria-label="Резкий обрез фотографий в галерее">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-mask-demo layout-mask-gallery reveal">
+          <div class="mask-code">
+            <pre><code><span class="token selector">.gallery</span> {
+  <span class="token property">overflow</span>: <span data-example-phase="initial">visible</span><mark data-example-phase="next">hidden</mark>;
+}</code></pre>
+          </div>
+          <figure class="mask-gallery" role="img" aria-label="Три фотографии. Граница галереи проходит по последней фотографии">
+            <div class="gallery">
+              <div class="mask-gallery__track">
+                <div class="mask-photo"></div>
+                <div class="mask-photo"></div>
+                <div class="mask-photo"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="mask-solution" data-phase="initial" aria-label="Плавный край галереи через mask-image">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-mask-demo layout-mask-gallery reveal">
+          <div class="mask-code">
+            <pre><code><span class="token selector">.gallery</span> {
+  <span class="token property">overflow</span>: hidden;<span data-example-phase="next final">
+  <mark data-example-phase="next">mask-image</mark><span class="token property" data-example-phase="final">mask-image</span>: linear-gradient(
+    to right, <span data-example-phase="next">#000</span><mark data-example-phase="final">#000 80%</mark>, transparent
+  );</span>
+}</code></pre>
+          </div>
+          <figure class="mask-gallery" role="img" aria-label="Галерея с градиентной маской. В финале фото постепенно исчезает только у правого края">
+            <div class="gallery">
+              <div class="mask-gallery__track">
+                <div class="mask-photo"></div>
+                <div class="mask-photo"></div>
+                <div class="mask-photo"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="mask-text" data-phase="initial" aria-label="Плавное затухание текста">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-mask-demo layout-mask-text reveal">
+          <div class="mask-text-demo">
+            <div class="mask-photo" aria-hidden="true"></div>
+            <p class="title">Маршрут к горному озеру через перевал</p>
+          </div>
+          <div class="mask-code">
+            <pre><code><span class="token selector">.title</span> {
+  <span class="token property">white-space</span>: nowrap;
+  <span class="token property">overflow</span>: <mark data-example-phase="initial">hidden</mark><span data-example-phase="next">hidden</span>;<span data-example-phase="next">
+  <span class="token property">mask-image</span>: linear-gradient(
+    to right, <mark>#000 calc(100% - 4ch)</mark>,
+    transparent
+  );</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">

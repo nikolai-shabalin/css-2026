@@ -14,11 +14,11 @@
 12. [-] Zoom
 13. [x] Check visibility js
 
-14. Transform box
-15. Paint order
-16. Rect and xywh
-17. Clip path boxes
-18. Masks
+14. [-] Transform box
+15. [-] Paint order
+16. [-] Rect and xywh
+17. [-] Clip path boxes
+18. [x] Masks
 
 19. <search>
 20. :user-valid и :user-invalid
