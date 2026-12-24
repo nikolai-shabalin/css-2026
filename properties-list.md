@@ -32,20 +32,20 @@
 27. [x] Cap unit
 28. [x] Lh rlh init
 
-29. Counter set
-30. @counter style
+29. [-] Counter set
+30. [-] @counter style
 
-31. [x] Round, mod, rem
-32. Exponential functions
+31. [-] Round, mod, rem
+32. [-] Exponential functions
 
-33. Light-dark
-34. Gradient interpolation 
+33. [-] Light-dark
+34. [-] Gradient interpolation 
 
     
-35. Scripting media queries
-36. Overflow media queries
-37. Device orientation
-38. Update frequency media query
+35. [-] Scripting media queries
+36. [-] Overflow media queries
+37. [-] Device orientation
+38. [-] Update frequency media query
 
-39. Linear easing
-40. Animation composition
+39. [-] Linear easing
+40. [-] Animation composition

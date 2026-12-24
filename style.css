@@ -1085,12 +1085,12 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   font-weight: 730;
 }
 
-.layout-closing.layout-web-formats h2 {
+.layout-closing:is(.layout-web-formats, .layout-more-topics) h2 {
   font-size: min(11.5cqw, 22cqh);
   text-align: center;
 }
 
-.layout-web-formats h2 span {
+:is(.layout-web-formats, .layout-more-topics) h2 span {
   display: block;
   color: var(--accent);
 }
@@ -1896,8 +1896,6 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 #visibility-problem[data-phase="next"] .visibility-demo__notice,
 #visibility-solution[data-phase="initial"] .visibility-demo__notice { opacity: 0; }
 
-.mask-cover { background: #e2d7f8; }
-
 .layout-mask-cover {
   grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
   align-items: center;
@@ -2456,6 +2454,27 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 #rlh-syntax .rhythm-route,
 #rlh-solution[data-phase="next"] .rhythm-route { --route-gap: 1rlh; }
+
+.layout-topic-list {
+  gap: min(3.8cqw, 6cqh);
+}
+
+.layout-topic-list h2 {
+  font-size: clamp(1.35rem, min(6.6cqw, 12cqh), 7rem);
+  line-height: 1.04;
+}
+
+.layout-topic-list ul {
+  display: grid;
+  gap: min(1.45cqw, 2cqh);
+  margin: 0;
+  padding-inline-start: 1.2em;
+  font-size: clamp(.85rem, min(3.35cqw, 6.6cqh), 2.6rem);
+  font-weight: 550;
+  line-height: 1.22;
+}
+
+.layout-topic-list li::marker { color: var(--accent); }
 
 @media (min-width: 62rem) and (min-height: 38rem) {
   :is(.cap-gauge--syntax, .cap-logo, .root-specimen) { zoom: 1.28; }
