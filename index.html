@@ -391,6 +391,366 @@
       </div>
     </section>
 
+    <section class="slide feature-cover feature-cover--display" id="two-value-display" aria-labelledby="two-value-display-title">
+      <div class="slide__canvas layout-feature-cover">
+        <h2 class="reveal" id="two-value-display-title"><code>display</code><span>Два значения</span></h2>
+        <div class="feature-art feature-art--display reveal" aria-hidden="true">
+          <span></span><i><b></b><b></b><b></b><b></b></i><span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="display-syntax" data-phase="initial" aria-label="Синтаксис display">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-display-syntax reveal">
+          <figure class="display-signature">
+            <code>display:</code>
+            <div class="display-signature__keyword">
+              <code>inline</code>
+              <span>Снаружи<br><small>В одной строке с текстом</small></span>
+            </div>
+            <div class="display-signature__keyword display-signature__keyword--inner">
+              <code>grid<span class="display-signature__semicolon">;</span></code>
+              <span data-example-phase="next">Внутри<br><small>Сетка 2 × 2</small></span>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide" id="display-markup" aria-label="HTML-структура рассадки">
+      <div class="slide__canvas layout-full-code">
+        <pre class="reveal"><code class="language-html">&lt;p&gt;
+  Места
+  &lt;span class="seats"&gt;
+    &lt;b&gt;A1&lt;/b&gt; &lt;b&gt;B1&lt;/b&gt;
+    &lt;b&gt;A2&lt;/b&gt; &lt;b&gt;B2&lt;/b&gt;
+  &lt;/span&gt;
+  &lt;small&gt;4 билета&lt;/small&gt;
+&lt;/p&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="display-problem" data-phase="initial" aria-label="Рассадка с display: inline и display: grid">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-feature-demo layout-seat-demo reveal">
+          <pre><code class="language-css">.seats {
+  display: <span data-example-phase="initial">inline</span><span data-example-phase="next">grid</span>;<span data-example-phase="next">
+  grid-template-columns: 1fr 1fr;</span>
+}</code></pre>
+          <figure class="display-demo" aria-label="Места на схеме рассадки">
+            <p>Места <span class="seats"><b>A1</b> <b>B1</b> <b>A2</b> <b>B2</b></span> <small>4 билета</small></p>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide feature-slide" id="display-solution" aria-label="Рассадка с display: inline grid">
+      <div class="slide__canvas layout-feature-demo layout-seat-demo reveal">
+        <pre><code class="language-css">.seats {
+  display: <mark>inline grid</mark>;
+  grid-template-columns: 1fr 1fr;
+}</code></pre>
+        <figure class="display-demo" aria-label="Схема рассадки из двух рядов в строке текста">
+          <p>Места <span class="seats"><b>A1</b> <b>B1</b> <b>A2</b> <b>B2</b></span> <small>4 билета</small></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" id="display-values" aria-label="Короткие и полные значения display">
+      <div class="slide__canvas layout-display-values reveal">
+        <table class="display-values">
+          <thead>
+            <tr><th scope="col">Короткая запись</th><th scope="col">Полная запись</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>block</code></th><td><code><span>block</span> flow</code></td></tr>
+            <tr><th scope="row"><code>inline</code></th><td><code><span>inline</span> flow</code></td></tr>
+            <tr><th scope="row"><code>flow-root</code></th><td><code><span>block</span> flow-root</code></td></tr>
+            <tr><th scope="row"><code>flex</code></th><td><code><span>block</span> flex</code></td></tr>
+            <tr><th scope="row"><code>grid</code></th><td><code><span>block</span> grid</code></td></tr>
+            <tr><th scope="row"><code>table</code></th><td><code><span>block</span> table</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" id="display-legacy" aria-label="Значения inline-* и их полная запись">
+      <div class="slide__canvas layout-display-values reveal">
+        <table class="display-values">
+          <thead>
+            <tr><th scope="col">Короткая запись</th><th scope="col">Полная запись</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>inline-block</code></th><td><code><span>inline</span> flow-root</code></td></tr>
+            <tr><th scope="row"><code>inline-table</code></th><td><code><span>inline</span> table</code></td></tr>
+            <tr><th scope="row"><code>inline-flex</code></th><td><code><span>inline</span> flex</code></td></tr>
+            <tr class="display-values__example"><th scope="row"><code>inline-grid</code></th><td><code><span>inline</span> grid</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide feature-cover feature-cover--align" id="align-content-block" aria-labelledby="align-content-block-title">
+      <div class="slide__canvas layout-feature-cover">
+        <h2 class="reveal" id="align-content-block-title"><code>align-content</code><span>В блочной раскладке</span></h2>
+        <div class="feature-art feature-art--align reveal" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="align-syntax" data-phase="initial" aria-label="Синтаксис align-content">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-feature-demo layout-align-demo reveal">
+          <div class="align-example-code">
+            <pre><code class="language-html">&lt;div class="box"&gt;
+  &lt;p&gt;Содержимое&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <pre><code class="language-css">.box {
+  display: block;
+  min-block-size: 12em;
+  align-content: <mark data-example-phase="initial">start</mark><mark data-example-phase="next">center</mark><mark data-example-phase="final">end</mark>;
+}</code></pre>
+          </div>
+          <div class="align-box align-box--syntax box" role="group" aria-label="Содержимое располагается в начале, в центре или в конце блока">
+            <p>Содержимое</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="align-problem" data-phase="initial" aria-label="Содержимое у верхнего края блока">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-feature-demo layout-align-demo reveal">
+          <div class="align-example-code">
+            <pre><code class="language-html">&lt;div class="card"&gt;
+  &lt;p&gt;Заказ принят&lt;/p&gt;
+  &lt;p&gt;№ 204&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <pre data-example-phase="next"><code class="language-css">.card {
+  <mark>display: block;</mark>
+  min-block-size: 12em;
+}</code></pre>
+          </div>
+          <div class="align-box card" role="group" aria-label="Текст карточки остаётся сверху">
+            <span class="align-box__guide" data-example-phase="next" aria-hidden="true"></span>
+            <p class="align-box__headline">Заказ принят</p>
+            <p>№ 204</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide feature-slide" id="align-solution" aria-label="Центрирование блока с align-content">
+      <div class="slide__canvas layout-feature-demo layout-align-demo reveal">
+        <div class="align-example-code">
+          <pre><code class="language-html">&lt;div class="card"&gt;
+  &lt;p&gt;Заказ принят&lt;/p&gt;
+  &lt;p&gt;№ 204&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          <pre><code class="language-css">.card {
+  display: block;
+  min-block-size: 12em;
+  <mark>align-content: center;</mark>
+}</code></pre>
+        </div>
+        <div class="align-box card" role="group" aria-label="Содержимое по центру блока">
+          <span class="align-box__guide" aria-hidden="true"></span>
+          <p class="align-box__headline">Заказ принят</p>
+          <p>№ 204</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide feature-cover feature-cover--subgrid" id="subgrid" aria-labelledby="subgrid-title">
+      <div class="slide__canvas layout-feature-cover">
+        <h2 class="reveal" id="subgrid-title"><code>subgrid</code></h2>
+        <div class="feature-art feature-art--subgrid reveal" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="subgrid-syntax" data-phase="initial" aria-label="Синтаксис subgrid на 12 колонках">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-grid-demo reveal">
+          <div class="grid-example-code">
+            <pre><code class="language-html">&lt;div class="page"&gt;
+  &lt;article class="feature"&gt;
+    &lt;div class="photo"&gt;&lt;/div&gt;
+    &lt;div class="copy"&gt;В горы&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <pre><code class="language-css">.page {
+  display: grid;
+  <mark>grid-template-columns: repeat(12, 1fr);</mark>
+}<span data-example-phase="next">
+<span class="token selector">.feature</span> {
+  grid-column: 3 / span 7;
+  display: grid;
+  <mark>grid-template-columns: subgrid;</mark>
+}</span></code></pre>
+          </div>
+          <figure class="subgrid-board page" aria-label="Родительская сетка из 12 колонок, вложенная сетка занимает колонки с 3-й по 9-ю">
+            <ol class="subgrid-board__ruler" aria-label="Колонки страницы">
+              <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li>
+              <li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
+            </ol>
+            <ol class="subgrid-board__feature subgrid-board__local feature" data-example-phase="next" aria-label="Колонки вложенной сетки">
+              <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li>
+            </ol>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="subgrid-problem" data-phase="initial" aria-label="Колонки вложенной карточки не совпадают с сеткой страницы">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-grid-demo reveal">
+          <div class="grid-example-code">
+            <pre><code class="language-html">&lt;div class="page"&gt;
+  &lt;article class="feature"&gt;
+    &lt;div class="photo"&gt;&lt;/div&gt;
+    &lt;div class="copy"&gt;В горы&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <pre><code class="language-css">.page {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.feature {
+  grid-column: 3 / span 7;
+  display: grid;
+  <mark>grid-template-columns: 1fr 1fr;</mark>
+}</code></pre>
+          </div>
+          <figure class="subgrid-board page" aria-label="Две равные колонки карточки делят родительскую колонку 6 пополам">
+            <ol class="subgrid-board__ruler" aria-label="Колонки страницы">
+              <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li>
+              <li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
+            </ol>
+            <article class="subgrid-board__feature feature">
+              <div class="subgrid-board__photo photo" role="img" aria-label="Горный пейзаж"></div>
+              <div class="subgrid-board__copy copy"><p>В горы</p><span aria-hidden="true"></span></div>
+            </article>
+            <span class="subgrid-board__guide" data-example-phase="next" aria-hidden="true"></span>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="subgrid-solution" data-phase="initial" aria-label="Карточка выровнена по колонкам страницы через subgrid">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-grid-demo reveal">
+          <div class="grid-example-code">
+            <pre><code class="language-html">&lt;div class="page"&gt;
+  &lt;article class="feature"&gt;
+    &lt;div class="photo"&gt;&lt;/div&gt;
+    &lt;div class="copy"&gt;В горы&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+            <pre><code class="language-css">.page {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+.feature {
+  grid-column: 3 / span 7;
+  display: grid;
+  <mark>grid-template-columns: subgrid;</mark>
+}
+.photo { grid-column: span 4; }
+.copy { grid-column: span 3; }</code></pre>
+          </div>
+          <figure class="subgrid-board page" aria-label="Фото занимает колонки 3–6, текст колонки 7–9">
+            <ol class="subgrid-board__ruler" aria-label="Колонки страницы">
+              <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li>
+              <li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li>
+            </ol>
+            <article class="subgrid-board__feature feature">
+              <div class="subgrid-board__photo photo" role="img" aria-label="Горный пейзаж"></div>
+              <div class="subgrid-board__copy copy"><p>В горы</p><span aria-hidden="true"></span></div>
+            </article>
+            <span class="subgrid-board__guide" aria-hidden="true"></span>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide feature-cover feature-cover--visibility" id="check-visibility" aria-labelledby="check-visibility-title">
+      <div class="slide__canvas layout-feature-cover">
+        <h2 class="reveal" id="check-visibility-title"><code>checkVisibility()</code></h2>
+        <div class="feature-art feature-art--visibility reveal" aria-hidden="true"><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="visibility-syntax" data-phase="initial" aria-label="Синтаксис Element.checkVisibility()">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-visibility-demo reveal">
+          <pre><code>notice.<mark>checkVisibility()</mark></code></pre>
+          <figure class="visibility-demo" data-visibility-demo>
+            <div class="visibility-demo__stage">
+              <code><span data-example-phase="initial">display: block</span><span data-example-phase="next">display: none</span></code>
+              <div class="visibility-demo__notice" data-visibility-target>Заказ отправлен</div>
+            </div>
+            <span class="visibility-demo__arrow" aria-hidden="true">→</span>
+            <output class="visibility-demo__result" aria-label="Результат checkVisibility()"></output>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="visibility-problem" data-phase="initial" aria-label="Прозрачное уведомление проходит обычную проверку">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-visibility-demo reveal">
+          <pre><code>notice.checkVisibility()</code></pre>
+          <figure class="visibility-demo" data-visibility-demo>
+            <div class="visibility-demo__stage">
+              <code>opacity: <span data-example-phase="initial">1</span><span data-example-phase="next">0</span></code>
+              <div class="visibility-demo__notice" data-visibility-target>Заказ отправлен</div>
+            </div>
+            <span class="visibility-demo__arrow" aria-hidden="true">→</span>
+            <output class="visibility-demo__result" aria-label="Результат checkVisibility()"></output>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="visibility-solution" data-phase="initial" aria-label="Проверка прозрачности через opacityProperty">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-visibility-demo reveal">
+          <pre><code>notice.checkVisibility({
+  <mark>opacityProperty: true</mark>
+})</code></pre>
+          <figure class="visibility-demo" data-visibility-demo data-check-opacity>
+            <div class="visibility-demo__stage">
+              <code>opacity: <span data-example-phase="initial">0</span><span data-example-phase="next">1</span></code>
+              <div class="visibility-demo__notice" data-visibility-target>Заказ отправлен</div>
+            </div>
+            <span class="visibility-demo__arrow" aria-hidden="true">→</span>
+            <output class="visibility-demo__result" aria-label="Результат checkVisibility()"></output>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">

@@ -5,14 +5,14 @@
 4. [x] Avif
 5. [x] Image set
 6. [x] Preload responsive images
-7. Lazy loading images
+7. [x] Lazy loading images
 
-8. Two value display property
-9. Align content in block layout
-10. Subgrid
-11. Contain instrinwic size
-12. Zoom
-13. Check visibility js
+8. [x] Two value display property
+9. [x] Align content in block layout
+10. [x] Subgrid
+11. [-] Contain instrinwic size
+12. [-] Zoom
+13. [x] Check visibility js
 
 14. Transform box
 15. Paint order

@@ -86,6 +86,16 @@ function activateStop(stop) {
 
   if (stop.hasAttribute('data-slide-stop')) {
     stop.parentElement.dataset.phase = stop.dataset.slideStop;
+    const visibilityDemo = stop.parentElement.querySelector('[data-visibility-demo]');
+    if (visibilityDemo) {
+      const notice = visibilityDemo.querySelector('[data-visibility-target]');
+      const result = visibilityDemo.querySelector('output');
+      const options = visibilityDemo.hasAttribute('data-check-opacity') ? { opacityProperty: true } : undefined;
+      const visible = notice.checkVisibility(options);
+
+      result.value = String(visible);
+      result.classList.toggle('visibility-demo__result--false', !visible);
+    }
 
     if (stop.dataset.exampleCurrent) {
       const item = document.getElementById(stop.dataset.exampleCurrent);
