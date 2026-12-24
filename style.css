@@ -343,6 +343,84 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   font-size: clamp(.75rem, 2cqw, 1.5rem);
 }
 
+.layout-why-me h2 {
+  font-size: min(15cqw, 15rem);
+  letter-spacing: -.065em;
+}
+
+.layout-why-me h2 span { color: var(--accent); }
+
+.layout-about-me {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: var(--pad);
+}
+
+.speaker-bio {
+  display: grid;
+  justify-items: start;
+  gap: min(3cqw, 6cqh);
+}
+
+.speaker-bio h2 { font-size: min(10cqw, 9.5rem); }
+
+.speaker-details {
+  display: grid;
+  gap: .28em;
+  padding-block-start: .65em;
+  border-block-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: clamp(.9rem, 2.45cqw, 2.2rem);
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.speaker-giraffe {
+  inline-size: 100%;
+  block-size: 100cqh;
+  object-fit: cover;
+}
+
+.layout-what-i-collect {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--pad);
+}
+
+.layout-what-i-collect h2 {
+  color: var(--accent);
+  font-size: min(8.6cqw, 8rem);
+}
+
+.collection-list {
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--rule);
+  list-style: none;
+  font-size: clamp(1rem, 3.8cqw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.collection-list li { padding-block: .38em; }
+.collection-list li + li { border-block-start: 1px solid var(--rule); }
+
+@media (orientation: portrait) {
+  .layout-about-me {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: calc(var(--pad) / 2);
+  }
+
+  .speaker-bio h2 { font-size: min(10.5cqw, 9.5rem); }
+  .speaker-details { font-size: clamp(.9rem, 4.5cqw, 2.2rem); }
+  .speaker-giraffe { block-size: min(75cqh, 90cqw); }
+
+  .layout-what-i-collect { grid-template-columns: minmax(0, 1fr); }
+  .layout-what-i-collect h2 { font-size: min(11cqw, 8rem); }
+  .collection-list { font-size: clamp(1rem, 6.2cqw, 3.5rem); }
+}
+
 .layout-code {
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   align-items: center;
