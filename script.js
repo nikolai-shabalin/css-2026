@@ -139,8 +139,8 @@ deck.addEventListener('pointercancel', event => {
 });
 
 const directions = new Map([
-  ['ArrowDown', 1], ['PageDown', 1],
-  ['ArrowUp', -1], ['PageUp', -1],
+  ['ArrowDown', 1], ['ArrowRight', 1], ['PageDown', 1],
+  ['ArrowUp', -1], ['ArrowLeft', -1], ['PageUp', -1],
 ]);
 
 document.addEventListener('keydown', event => {

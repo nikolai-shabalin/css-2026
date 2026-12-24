@@ -287,6 +287,12 @@
       </div>
     </section>
 
+    <section class="slide" id="preload-single-image" aria-label="Прелоад одного размера">
+      <div class="slide__canvas layout-image-example layout-image-example--single-line">
+        <pre class="reveal"><code class="language-html">&lt;link rel="preload" as="image" href="hero-1280.avif"&gt;</code></pre>
+      </div>
+    </section>
+
     <section class="slide" id="preload-image-srcset" aria-labelledby="preload-image-srcset-title">
       <div class="slide__canvas layout-image-example layout-preload-srcset">
         <header class="reveal">
@@ -307,13 +313,81 @@
       </div>
     </section>
 
+    <section class="slide slide--sequence" id="gallery-eager" data-phase="start" aria-labelledby="gallery-eager-title">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-loading-gallery reveal">
+          <header class="loading-gallery__header">
+            <h2 id="gallery-eager-title">Все фото сразу</h2>
+            <output class="loading-gallery__meter" aria-label="Загружено фотографий">
+              <strong>12<span> / 12</span></strong>
+            </output>
+          </header>
+          <figure class="loading-gallery" aria-label="Галерея горных пейзажей">
+            <div class="loading-gallery__viewport" aria-hidden="true">
+              <div class="loading-gallery__photos">
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+              </div>
+            </div>
+            <div class="loading-gallery__thumbs" aria-hidden="true">
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="start" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="scrolled" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence" id="gallery-lazy" data-phase="start" aria-labelledby="gallery-lazy-title">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-loading-gallery reveal">
+          <header class="loading-gallery__header">
+            <h2 id="gallery-lazy-title">Фото по мере скролла</h2>
+            <output class="loading-gallery__meter" aria-label="Загружено фотографий">
+              <strong><b class="loading-gallery__at-start">4</b><b class="loading-gallery__after-start">6</b><span> / 12</span></strong>
+            </output>
+          </header>
+          <figure class="loading-gallery" aria-label="Галерея горных пейзажей">
+            <div class="loading-gallery__viewport">
+              <div class="loading-gallery__photos" aria-hidden="true">
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+                <span class="loading-gallery__tile"></span>
+              </div>
+              <p class="loading-gallery__result">На 6 загрузок меньше</p>
+            </div>
+            <div class="loading-gallery__thumbs" aria-hidden="true">
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+              <span class="loading-gallery__tile"></span><span class="loading-gallery__tile"></span>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="start" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="scrolled" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="closed" aria-hidden="true"></div>
+    </section>
+
     <section class="slide" id="lazy-loading-example" aria-label="Пример loading=&quot;lazy&quot;">
       <div class="slide__canvas layout-image-example">
-        <pre class="reveal"><code class="language-html">&lt;img
-  src="photo.avif"
-  alt="Горы на рассвете"
-  width="1200" height="800"
-  loading="lazy"&gt;</code></pre>
+        <pre class="reveal"><code class="language-html"><span class="token tag"><span class="token punctuation">&lt;</span>img</span>
+  <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation">="</span>photo.avif<span class="token punctuation">"</span></span>
+  <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation">="</span>Горы на рассвете<span class="token punctuation">"</span></span>
+  <span class="token attr-name">width</span><span class="token attr-value"><span class="token punctuation">="</span>1200<span class="token punctuation">"</span></span> <span class="token attr-name">height</span><span class="token attr-value"><span class="token punctuation">="</span>800<span class="token punctuation">"</span></span>
+  <mark class="lazy-loading-code-focus"><span class="token attr-name">loading</span><span class="token attr-value"><span class="token punctuation">="</span>lazy<span class="token punctuation">"</span></span></mark><span class="token punctuation">&gt;</span></code></pre>
       </div>
     </section>
 
