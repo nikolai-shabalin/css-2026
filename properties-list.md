@@ -20,22 +20,22 @@
 17. [-] Clip path boxes
 18. [x] Masks
 
-19. <search>
-20. :user-valid и :user-invalid
-21. :dir
-22. Dirname
+19. [-] <search>
+20. [-] :user-valid и :user-invalid
+21. [-] :dir
+22. [-] Dirname
 
-23. Text-wrap balance
-24. White space collapse
-25. Hyphenation
-26. Hyphenate character
-27. Cap unit
-28. Lh rlh init
+23. [x] Text-wrap balance
+24. [-] White space collapse
+25. [-] Hyphenation
+26. [-] Hyphenate character
+27. [x] Cap unit
+28. [x] Lh rlh init
 
 29. Counter set
 30. @counter style
 
-31. Round, mod, rem
+31. [x] Round, mod, rem
 32. Exponential functions
 
 33. Light-dark

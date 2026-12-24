@@ -864,6 +864,297 @@
       <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
     </section>
 
+    <section class="slide type-cover type-cover--wrap" id="text-wrap-balance" aria-labelledby="text-wrap-balance-title">
+      <div class="slide__canvas layout-type-cover">
+        <h2 class="reveal" id="text-wrap-balance-title"><code>text-wrap:<br>balance</code></h2>
+        <div class="wrap-cover-art reveal" aria-hidden="true">
+          <div><i></i><i></i><i></i></div>
+          <span>→</span>
+          <div><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="wrap-balance-syntax" data-phase="initial" aria-label="Синтаксис text-wrap: balance">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-specimen layout-wrap-syntax reveal">
+          <pre><code><span class="token property">text-wrap</span>: <span data-example-phase="initial">wrap</span><mark data-example-phase="next">balance</mark>;</code></pre>
+          <figure class="wrap-measure" aria-label="Один и тот же заголовок с обычным и сбалансированным переносом">
+            <p class="wrap-heading"><span>От лесной тропы до вершины горы</span></p>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="wrap-balance-problem" data-phase="initial" aria-label="Одинокое слово в заголовке после сужения карточки">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-specimen layout-wrap-tour reveal">
+          <pre><code class="language-css">.tour h3 { text-wrap: wrap; }</code></pre>
+          <article class="wrap-tour">
+            <div class="wrap-tour__photo" aria-hidden="true"></div>
+            <h3 class="wrap-heading"><span>От лесной тропы до вершины горы</span></h3>
+          </article>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="wrap-balance-solution" data-phase="initial" aria-label="Сбалансированные строки на двух ширинах карточки">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-specimen layout-wrap-tour reveal">
+          <pre><code class="language-css">.tour h3 { text-wrap: <span data-example-phase="initial">wrap</span><mark data-example-phase="next final">balance</mark>; }</code></pre>
+          <article class="wrap-tour">
+            <div class="wrap-tour__photo" aria-hidden="true"></div>
+            <h3 class="wrap-heading"><span>От лесной тропы до вершины горы</span></h3>
+          </article>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide type-cover type-cover--cap" id="cap-unit" aria-labelledby="cap-unit-title">
+      <div class="slide__canvas layout-type-cover">
+        <h2 class="reveal" id="cap-unit-title"><code>cap</code></h2>
+        <div class="cap-gauge cap-gauge--cover reveal" aria-hidden="true">
+          <span class="cap-gauge__glyph">H</span>
+          <span class="cap-gauge__measure"><code>1cap</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="cap-syntax" data-phase="initial" aria-label="1cap соответствует высоте прописной H в текущем шрифте">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.sample {
+  font-size: <span data-example-phase="initial next">5rem</span><mark data-example-phase="final">8rem</mark>;<span data-example-phase="next final">
+}
+.sample .bar {
+  block-size: <mark>1cap</mark>;</span>
+}</code></pre>
+          <figure class="cap-gauge cap-gauge--syntax" aria-label="Измеритель высоты прописной буквы">
+            <span class="cap-gauge__glyph">H</span>
+            <span class="cap-gauge__measure" data-example-phase="next final"><code>1cap</code></span>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="cap-problem" data-phase="initial" aria-label="Значок фиксированной высоты отстаёт при увеличении шрифта">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.logo {
+  font-size: <span data-example-phase="initial">2.75rem</span><mark data-example-phase="next">4.5rem</mark>;
+}
+.logo .icon {
+  inline-size: 2rem;
+  aspect-ratio: 1;
+}</code></pre>
+          <figure class="cap-logo" aria-label="Знак рядом с надписью ATLAS">
+            <div class="cap-logo__lockup">
+              <span class="cap-logo__icon" aria-hidden="true"></span>
+              <span class="cap-logo__word">ATLAS</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="cap-solution" data-phase="initial" aria-label="Значок масштабируется вместе с прописными буквами через 1cap">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.logo {
+  font-size: <span data-example-phase="initial next">4.5rem</span><mark data-example-phase="final">2.75rem</mark>;
+}
+.logo .icon {
+  inline-size: <span data-example-phase="initial">2rem</span><mark data-example-phase="next final">1cap</mark>;
+  aspect-ratio: 1;
+}</code></pre>
+          <figure class="cap-logo" aria-label="Знак рядом с надписью ATLAS">
+            <div class="cap-logo__lockup">
+              <span class="cap-logo__icon" aria-hidden="true"></span>
+              <span class="cap-logo__word">ATLAS</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide type-cover type-cover--lh" id="lh-unit" aria-labelledby="lh-unit-title">
+      <div class="slide__canvas layout-type-cover">
+        <h2 class="reveal" id="lh-unit-title"><code>lh</code></h2>
+        <figure class="rhythm-cover rhythm-cover--local reveal" aria-hidden="true">
+          <i></i><i></i><code>1lh</code><i></i>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="lh-syntax" data-phase="initial" aria-label="1lh равен высоте строки своего блока">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.note {
+  line-height: <span data-example-phase="initial next">2rem</span><mark data-example-phase="final">3rem</mark>;
+}<span data-example-phase="next final">
+.note p + p {
+  margin-block-start: <mark>1lh</mark>;
+}</span></code></pre>
+          <div class="rhythm-note rhythm-grid">
+            <p>Утром вышли к реке.<br>Тропа вела вдоль воды.</p>
+            <p data-example-phase="next final">К вечеру поднялись выше.<br>На вершине лёг снег.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="lh-problem" data-phase="initial" aria-label="Фиксированный отступ перестаёт совпадать с шагом строк">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.note {
+  line-height: <span data-example-phase="initial">2rem</span><mark data-example-phase="next">3rem</mark>;
+}
+.note p + p {
+  margin-block-start: 2rem;
+}</code></pre>
+          <div class="rhythm-note rhythm-grid">
+            <p>Утром вышли к реке.<br>Тропа вела вдоль воды.</p>
+            <p>К вечеру поднялись выше.<br>На вершине лёг снег.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="lh-solution" data-phase="initial" aria-label="Отступ 1lh сохраняет вертикальный ритм при изменении line-height">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.note {
+  line-height: <span data-example-phase="initial next">3rem</span><mark data-example-phase="final">2rem</mark>;
+}
+.note p + p {
+  margin-block-start: <span data-example-phase="initial">2rem</span><mark data-example-phase="next final">1lh</mark>;
+}</code></pre>
+          <div class="rhythm-note rhythm-grid">
+            <p>Утром вышли к реке.<br>Тропа вела вдоль воды.</p>
+            <p>К вечеру поднялись выше.<br>На вершине лёг снег.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="final" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide type-cover type-cover--rlh" id="rlh-unit" aria-labelledby="rlh-unit-title">
+      <div class="slide__canvas layout-type-cover">
+        <h2 class="reveal" id="rlh-unit-title"><code>rlh</code></h2>
+        <figure class="rhythm-cover rhythm-cover--root reveal" aria-hidden="true">
+          <i></i><i></i><code>1rlh</code><i></i>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="rlh-syntax" data-phase="initial" aria-label="1rlh равен высоте строки корневого элемента html">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">html {
+  line-height: 1.45;
+}<span data-example-phase="next">
+.route {
+  row-gap: <mark>1rlh</mark>;
+}</span></code></pre>
+          <figure class="rhythm-grid root-specimen" aria-label="Шаг корневой сетки и два отступа той же высоты">
+            <div class="root-specimen__step"><code>1rlh</code></div>
+            <div class="rhythm-routes" data-example-phase="next">
+              <article class="rhythm-route">
+                <h3>Тропа<br>к озеру</h3>
+                <p>7 км</p>
+              </article>
+              <article class="rhythm-route rhythm-route--large">
+                <h3>Перевал</h3>
+                <p>12 км</p>
+              </article>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="rlh-problem" data-phase="initial" aria-label="Отступы 1lh расходятся у соседних блоков с разной высотой строки">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.route {
+  line-height: 1rlh;
+  row-gap: 1lh;
+}
+.route--large {
+  line-height: <span data-example-phase="initial">1rlh</span><mark data-example-phase="next">2rlh</mark>;
+}</code></pre>
+          <div class="rhythm-grid root-specimen">
+            <div class="root-specimen__step" aria-hidden="true"><code>1rlh</code></div>
+            <div class="rhythm-routes">
+              <article class="rhythm-route">
+                <h3>Тропа<br>к озеру</h3>
+                <p>7 км</p>
+              </article>
+              <article class="rhythm-route rhythm-route--large">
+                <h3>Перевал</h3>
+                <p>12 км</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
+    <section class="slide slide--sequence feature-slide" id="rlh-solution" data-phase="initial" aria-label="Отступ 1rlh возвращает соседние блоки к общему вертикальному ритму">
+      <div class="slide__stage">
+        <div class="slide__canvas layout-type-code reveal">
+          <pre><code class="language-css">.route {
+  line-height: 1rlh;
+  row-gap: <span data-example-phase="initial">1lh</span><mark data-example-phase="next">1rlh</mark>;
+}
+.route--large {
+  line-height: 2rlh;
+}</code></pre>
+          <div class="rhythm-grid root-specimen">
+            <div class="root-specimen__step" aria-hidden="true"><code>1rlh</code></div>
+            <div class="rhythm-routes">
+              <article class="rhythm-route">
+                <h3>Тропа<br>к озеру</h3>
+                <p>7 км</p>
+              </article>
+              <article class="rhythm-route rhythm-route--large">
+                <h3>Перевал</h3>
+                <p>12 км</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide__stop" data-slide-stop="initial" aria-hidden="true"></div>
+      <div class="slide__stop" data-slide-stop="next" aria-hidden="true"></div>
+    </section>
+
   </main>
   <div class="progress" aria-hidden="true"></div>
   <dialog class="slide-contents" id="slide-contents" aria-labelledby="slide-contents-title" closedby="any">
