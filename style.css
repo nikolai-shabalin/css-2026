@@ -2554,6 +2554,173 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 .layout-topic-list li::marker { color: var(--accent); }
 
+.layout-guidance-cover h2 {
+  font-size: clamp(2rem, min(8.7cqw, 18cqh), 8rem);
+  line-height: .96;
+}
+
+.layout-guidance-cover h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+.guidance-layout {
+  --guidance-copy-size: clamp(.85rem, 2.05cqw, 1.65rem);
+  gap: calc(var(--frame-inline) * .035);
+}
+
+.guidance-layout a {
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+
+.guidance-copy {
+  display: grid;
+  gap: .6em;
+  min-inline-size: 0;
+  font-size: var(--guidance-copy-size);
+  line-height: 1.32;
+}
+
+.guidance-copy a { font-size: .85em; }
+
+.layout-guidance-overview h2 {
+  font-size: clamp(1.7rem, 8.3cqw, 8rem);
+  text-wrap: balance;
+}
+
+.layout-guidance-overview .guidance-copy { max-inline-size: 45ch; }
+
+.layout-guidance-results h2 {
+  font-size: clamp(1.55rem, 4.8cqw, 5rem);
+}
+
+.guidance-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  max-inline-size: 54rem;
+  margin: 0;
+  padding-block-start: .7em;
+  border-block-start: 2px solid var(--accent);
+  font-size: var(--guidance-copy-size);
+}
+
+.guidance-results > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .3em;
+}
+
+.guidance-results dt {
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.guidance-results dd {
+  margin: 0;
+  font-size: clamp(2rem, 11cqw, 9.5rem);
+  font-weight: 750;
+  line-height: .92;
+  letter-spacing: -.06em;
+}
+
+.guidance-results > :last-child dd { color: var(--accent); }
+
+#web-guidance-install { background: #e8defc; }
+
+.guidance-install__terminal {
+  display: grid;
+  gap: .55em;
+  font-size: var(--guidance-copy-size);
+}
+
+.guidance-install__terminal p {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.layout-guidance-install pre {
+  padding: .85em 1em;
+  font-size: clamp(.875rem, 3.25cqw, 2.5rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guidance-prompt {
+  max-inline-size: 41ch;
+  padding: .9em 1em 1em;
+  border-inline-start: 3px solid var(--accent);
+  background: #eee6fa;
+  font-size: clamp(1rem, 3.2cqw, 2.45rem);
+  line-height: 1.28;
+}
+
+.guidance-prompt figcaption {
+  margin-block-end: .5em;
+  color: var(--accent);
+}
+
+.guidance-prompt h2 {
+  font-size: max(.875rem, .68em);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.guidance-prompt blockquote { margin: 0; }
+.guidance-prompt code { white-space: nowrap; }
+
+#questions {
+  --accent: #c4b8ff;
+  --muted: #c4b8d7;
+  background: #221d34;
+  color: #f8f5ff;
+}
+
+.layout-questions { text-align: center; }
+.layout-questions h2 { font-size: min(16cqw, 22cqh, 12rem); }
+
+.layout-questions h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+#subscribe { background: #e8defc; }
+
+.layout-subscribe {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--pad);
+}
+
+.layout-subscribe h2 { font-size: min(8.6cqw, 9.5rem); }
+
+.subscribe-qr {
+  inline-size: min(41cqw, 74cqh);
+  text-align: center;
+}
+
+.subscribe-qr img {
+  inline-size: 100%;
+  block-size: auto;
+  padding: 9%;
+  background: #fff;
+}
+
+.subscribe-qr figcaption {
+  margin-block-start: .55em;
+  font-size: clamp(.75rem, 2cqw, 1.35rem);
+  font-weight: 650;
+}
+
+.subscribe-qr a {
+  color: var(--accent);
+  text-underline-offset: .2em;
+}
+
 @media (min-width: 62rem) and (min-height: 38rem) {
   :is(.cap-gauge--syntax, .cap-logo, .root-specimen) { zoom: 1.28; }
 }
@@ -2674,6 +2841,29 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   .baseline-ruler figcaption { font-size: clamp(.6875rem, 2cqw, 1rem); }
   .slide__canvas pre { font-size: clamp(.6875rem, 2.7cqw, 1rem); padding-inline: .8em; }
   .build-command { gap: .75em; font-size: clamp(.8rem, 2.9cqw, 1.3rem); }
+
+  .layout-guidance-cover h2 { font-size: min(12cqw, 12cqh, 6rem); }
+
+  .guidance-layout {
+    --guidance-copy-size: clamp(.875rem, min(4.05cqw, 3.1cqh), 1.25rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(.85rem, 4vw, 2rem);
+  }
+
+  .layout-guidance-overview h2 { font-size: min(10cqw, 8cqh, 5rem); }
+  .layout-guidance-results h2 { font-size: min(9cqw, 8cqh, 4rem); }
+  .guidance-results dd { font-size: min(15cqw, 11cqh, 5rem); }
+  .layout-guidance-install pre { font-size: clamp(.875rem, 3.8cqw, 1.5rem); }
+  .guidance-prompt { font-size: clamp(1rem, 5.2cqw, 1.65rem); }
+
+  .layout-subscribe {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .layout-subscribe h2 { font-size: min(13cqw, 5rem); }
+  .subscribe-qr { inline-size: min(85cqw, 67cqh); }
 }
 
 @media (orientation: portrait) and (max-height: 35rem) {
