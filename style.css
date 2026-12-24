@@ -23,31 +23,31 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, p, pre, figure { margin: 0; }
-body {
-  timeline-scope: --deck, --baseline-wallpaper, --scroll-wallpaper, --build-wallpaper;
-}
-
-.wallpaper, .wallpaper__layer {
-  background: #afa1de url("./assets/drops.svg") center / cover no-repeat;
-}
+body { timeline-scope: --deck; }
 
 .wallpaper {
   position: fixed;
   inset: 0;
+  isolation: isolate;
+  overflow: clip;
+  background: #e8defc;
   pointer-events: none;
 }
 
-.wallpaper__layer, .wallpaper::after {
+.wallpaper__layer {
   position: absolute;
   inset: 0;
+  overflow: clip;
+  background: oklch(93% .05 var(--wallpaper-hue));
+  animation: wallpaper-fade 1.1s ease-in-out backwards;
 }
 
-.wallpaper__layer {
-  opacity: 0;
-  filter: hue-rotate(var(--wallpaper-hue));
-  animation: wallpaper-fade auto linear both;
-  animation-timeline: var(--wallpaper-timeline);
-  animation-range: entry;
+.wallpaper__layer::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  background: var(--wallpaper-gradients);
+  animation: wallpaper-drift var(--wallpaper-drift-duration) ease-in-out infinite alternate;
 }
 
 @keyframes wallpaper-fade {
@@ -55,35 +55,19 @@ body {
   to { opacity: 1; }
 }
 
-#baseline { view-timeline-name: --slide, --baseline-wallpaper; }
-#scroll { view-timeline-name: --slide, --scroll-wallpaper; }
-#build { view-timeline-name: --slide, --build-wallpaper; }
-
-.wallpaper__layer--baseline {
-  --wallpaper-timeline: --baseline-wallpaper;
-  --wallpaper-hue: -110deg;
-}
-
-.wallpaper__layer--scroll {
-  --wallpaper-timeline: --scroll-wallpaper;
-  --wallpaper-hue: 145deg;
-}
-
-.wallpaper__layer--build {
-  --wallpaper-timeline: --build-wallpaper;
-  --wallpaper-hue: 58deg;
+@keyframes wallpaper-drift {
+  from { transform: none; }
+  to { transform: translate(var(--wallpaper-drift)) scale(1.16); }
 }
 
 .wallpaper::after {
   content: "";
-  background: #f7f3ff;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .wallpaper::after {
-    background: linear-gradient(145deg, rgb(255 253 255 / .76), rgb(247 243 255 / .67));
-    backdrop-filter: blur(clamp(14px, 1.8vw, 36px)) saturate(115%);
-  }
+  position: absolute;
+  inset: -20px;
+  background: url("./assets/drops.svg") center / cover no-repeat;
+  filter: grayscale(1) blur(14px);
+  mix-blend-mode: soft-light;
+  opacity: .38;
 }
 
 code, kbd, pre { font-family: var(--mono); }
@@ -2139,13 +2123,13 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 #mask-text[data-phase="next"] .title { mask-image: var(--mask-fade); }
 
-.type-cover { background: #e2d7f8; }
-.type-cover--cap { background: #f5f0ff; }
-.type-cover--lh { background: #e9e1fa; }
+.type-cover { background: rgb(226 215 248 / .4); }
+.type-cover--cap { background: rgb(245 240 255 / .4); }
+.type-cover--lh { background: rgb(233 225 250 / .4); }
 .type-cover--rlh {
   --accent: #d8c8ff;
   --muted: #d8c8ff;
-  background: #221d34;
+  background: rgb(34 29 52 / .79);
 }
 
 .layout-type-cover {
@@ -2629,7 +2613,7 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 .guidance-results > :last-child dd { color: var(--accent); }
 
-#web-guidance-install { background: #e8defc; }
+#web-guidance-install { background: rgb(232 222 252 / .4); }
 
 .guidance-install__terminal {
   display: grid;
@@ -2676,7 +2660,7 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 #questions {
   --accent: #c4b8ff;
   --muted: #c4b8d7;
-  background: #221d34;
+  background: rgb(34 29 52 / .79);
   color: #f8f5ff;
 }
 
@@ -2688,7 +2672,7 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
   color: var(--accent);
 }
 
-#subscribe { background: #e8defc; }
+#subscribe { background: rgb(232 222 252 / .4); }
 
 .layout-subscribe {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -2876,7 +2860,8 @@ h2 { font-size: clamp(1.55rem, 6.6cqw, 7rem); }
 
 @media (prefers-reduced-motion: reduce) {
   .slides { scroll-behavior: auto; }
-  .wallpaper__layer { animation-timing-function: step-end; }
+  .wallpaper__layer { animation-duration: 0s; }
+  .wallpaper__layer::before { animation: none; }
   .reveal, .stagger > * { animation: none; }
   .preload-hero { animation: none; }
   .layout-loading-gallery { --gallery-duration: 0s; }

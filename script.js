@@ -1,3 +1,4 @@
+const wallpaper = document.querySelector('.wallpaper');
 const deck = document.querySelector('.slides');
 const slides = [...deck.querySelectorAll(':scope > section')];
 const slideStops = slides.map(slide => {
@@ -30,7 +31,35 @@ const useFragment = location.protocol === 'file:';
 let current = 0;
 let currentSlideIndex = -1;
 let navigating = false;
+let wallpaperHue = Math.random() * 360;
 const queuedSteps = [];
+
+function updateWallpaper() {
+  // Соседние палитры заметно отличаются по основному оттенку.
+  wallpaperHue = (wallpaperHue + 65 + Math.random() * 230) % 360;
+  const direction = Math.random() * 2 * Math.PI;
+  const gradients = Array.from({ length: 3 }, (_, index) => {
+    const angle = direction + index * 2 * Math.PI / 3;
+    const radius = 23 + Math.random() * 12;
+    const x = 50 + Math.cos(angle) * radius;
+    const y = 50 + Math.sin(angle) * radius;
+    const hue = (wallpaperHue + index * 75 + Math.random() * 40) % 360;
+    const lightness = 82 + Math.random() * 6;
+    return `radial-gradient(ellipse at ${x}% ${y}%, oklch(${lightness}% .11 ${hue}), transparent 56%)`;
+  });
+
+  const layer = document.createElement('span');
+  layer.className = 'wallpaper__layer';
+  layer.style.setProperty('--wallpaper-hue', wallpaperHue);
+  layer.style.setProperty('--wallpaper-gradients', gradients.join(', '));
+  layer.style.setProperty('--wallpaper-drift', `${Math.cos(direction) * 11}%, ${Math.sin(direction) * 11}%`);
+  layer.style.setProperty('--wallpaper-drift-duration', `${8 + Math.random() * 6}s`);
+  layer.addEventListener('animationend', () => {
+    // При быстрых переходах новый слой проявляется поверх видимой смеси цветов.
+    while (layer.previousElementSibling) layer.previousElementSibling.remove();
+  }, { once: true });
+  wallpaper.append(layer);
+}
 
 function slideParams(url) {
   // У локального файла History API разрешает менять только фрагмент URL.
@@ -82,6 +111,7 @@ function activateStop(stop) {
     currentSlideIndex = slideIndex;
     contentsButtons[slideIndex].setAttribute('aria-current', 'location');
     updateSlideAddress(slideIndex);
+    updateWallpaper();
   }
 
   if (stop.hasAttribute('data-slide-stop')) {
